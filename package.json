@@ -1,0 +1,15 @@
+{
+  "name": "token-trail",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "game"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w game",
+    "build": "npm run build -w game",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test --workspaces"
+  }
+}

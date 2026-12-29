@@ -1,0 +1,23 @@
+{
+  "name": "@token-trail/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./scoring": "./src/scoring.ts",
+    "./story-graph": "./src/story-graph.ts",
+    "./story-graph-schema": "./src/story-graph-schema.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^5.5.4",
+    "vitest": "^4.1.9"
+  }
+}
