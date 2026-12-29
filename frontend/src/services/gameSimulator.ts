@@ -7,7 +7,6 @@ import type {
   GameMode,
   GameSession,
   GameStatus,
-  ModelProfile,
   TokenFood,
 } from "../types/game";
 
@@ -19,17 +18,13 @@ function deriveTemperature(prob: number): number {
   return Number((0.5 + (1 - prob) * 1.2).toFixed(2));
 }
 
-export function createGameSession(
-  mode: GameMode,
-  model: ModelProfile,
-): GameSession {
+export function createGameSession(mode: GameMode): GameSession {
   const initial = pickInitialToken(mode);
-  const nextTokens = getNextTokens(mode, model, initial.token_id) ?? [];
+  const nextTokens = getNextTokens(mode, initial.token_id) ?? [];
 
   return {
     sessionId: createSessionId(),
     mode,
-    model,
     status: "PLAYING",
     score: 0,
     contextTokens: [initial.text],
@@ -46,7 +41,6 @@ export type EatTokenResult = {
   session: GameSession;
   evictedToken: string | null;
   isEos: boolean;
-  stepFailed?: boolean;
 };
 
 export function processTokenEaten(
@@ -70,7 +64,7 @@ export function processTokenEaten(
   const isEos = Boolean(eaten.is_eos);
   const nextTokens = isEos
     ? []
-    : getNextTokens(session.mode, session.model, eaten.token_id) ?? [];
+    : getNextTokens(session.mode, eaten.token_id) ?? [];
 
   const status: GameStatus = isEos ? "ENDED" : "PLAYING";
 

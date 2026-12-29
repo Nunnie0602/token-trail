@@ -11,7 +11,6 @@ describe("Header", () => {
           score={215}
           contextLength={8}
           mode="classic"
-          model="qwen"
         />
       </MemoryRouter>,
     );
