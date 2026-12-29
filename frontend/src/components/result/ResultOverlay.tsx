@@ -84,15 +84,6 @@ export function ResultOverlay({
               >
                 {submitStatus === "submitted" ? "SUBMITTED" : "SUBMIT"}
               </button>
-              <button
-                type="button"
-                className="result-share-btn"
-                disabled
-                title="Phase 4：LinkedIn 分享 API 尚未串接"
-                data-testid="share-linkedin-btn"
-              >
-                SHARE TO LINKEDIN
-              </button>
             </div>
           </div>
         ) : (

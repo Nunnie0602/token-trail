@@ -224,8 +224,7 @@ button {
   gap: 0.5rem;
 }
 
-.result-submit-btn,
-.result-share-btn {
+.result-submit-btn {
   padding: 0.55rem 0.85rem;
   border: 1px solid #1a1a1a;
   background: #ffffff;
@@ -239,8 +238,7 @@ button {
   color: #ffffff;
 }
 
-.result-submit-btn:disabled,
-.result-share-btn:disabled {
+.result-submit-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }

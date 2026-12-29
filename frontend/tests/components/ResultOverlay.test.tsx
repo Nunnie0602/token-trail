@@ -34,7 +34,7 @@ describe("ResultOverlay", () => {
     expect(screen.getByText(/夜半，聽見敲門/)).toBeInTheDocument();
   });
 
-  it("shows signature field and leaderboard actions per PRD §3.3", () => {
+  it("shows signature field and submit button", () => {
     render(
       <MemoryRouter>
         <ResultOverlay session={endedSession} completionType="eos" />
@@ -42,7 +42,7 @@ describe("ResultOverlay", () => {
     );
     expect(screen.getByTestId("player-name-input")).toBeInTheDocument();
     expect(screen.getByTestId("submit-leaderboard-btn")).toBeInTheDocument();
-    expect(screen.getByTestId("share-linkedin-btn")).toBeDisabled();
+    expect(screen.queryByTestId("share-linkedin-btn")).not.toBeInTheDocument();
     expect(screen.queryByTestId("personality-decoder")).not.toBeInTheDocument();
   });
 
