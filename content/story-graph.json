@@ -1,0 +1,2273 @@
+{
+ "version": 1,
+ "source": "手寫",
+ "openings": [
+  {
+   "id": "INIT_01",
+   "text": "夜半時分",
+   "node": "INIT_01"
+  },
+  {
+   "id": "INIT_02",
+   "text": "週末深夜",
+   "node": "INIT_02"
+  },
+  {
+   "id": "INIT_03",
+   "text": "加班回家途中",
+   "node": "INIT_03"
+  }
+ ],
+ "nodes": {
+  "INIT_01": {
+   "context": [
+    "夜半時分"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "聽見敲門",
+     "prob": 0.78,
+     "next": "C_L1A"
+    },
+    {
+     "kind": "word",
+     "text": "看見鬼影",
+     "prob": 0.11,
+     "next": "C_L1B"
+    },
+    {
+     "kind": "word",
+     "text": "撿到珍珠奶茶",
+     "prob": 0.05,
+     "next": "C_L1C"
+    },
+    {
+     "kind": "word",
+     "text": "窗外傳來笑聲",
+     "prob": 0.06,
+     "next": "C_L1D"
+    }
+   ],
+   "reviewed": false
+  },
+  "INIT_02": {
+   "context": [
+    "週末深夜"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "聽見敲門",
+     "prob": 0.72,
+     "next": "C_L1A"
+    },
+    {
+     "kind": "word",
+     "text": "看見鬼影",
+     "prob": 0.14,
+     "next": "C_L1B"
+    },
+    {
+     "kind": "word",
+     "text": "撿到珍珠奶茶",
+     "prob": 0.08,
+     "next": "C_L1C"
+    },
+    {
+     "kind": "word",
+     "text": "窗外傳來笑聲",
+     "prob": 0.06,
+     "next": "C_L1D"
+    }
+   ],
+   "reviewed": false
+  },
+  "INIT_03": {
+   "context": [
+    "加班回家途中"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "聽見敲門",
+     "prob": 0.65,
+     "next": "C_L1A"
+    },
+    {
+     "kind": "word",
+     "text": "看見鬼影",
+     "prob": 0.18,
+     "next": "C_L1B"
+    },
+    {
+     "kind": "word",
+     "text": "撿到珍珠奶茶",
+     "prob": 0.12,
+     "next": "C_L1C"
+    },
+    {
+     "kind": "word",
+     "text": "窗外傳來笑聲",
+     "prob": 0.05,
+     "next": "C_L1D"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L1A": {
+   "context": [
+    "夜半時分",
+    "聽見敲門"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "打開門縫",
+     "prob": 0.71,
+     "next": "C_L2A"
+    },
+    {
+     "kind": "word",
+     "text": "裝作沒聽見",
+     "prob": 0.15,
+     "next": "C_L2B"
+    },
+    {
+     "kind": "word",
+     "text": "拿起掃把防身",
+     "prob": 0.09,
+     "next": "C_L2C"
+    },
+    {
+     "kind": "word",
+     "text": "開始直播求援",
+     "prob": 0.05,
+     "next": "C_L2D"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L1B": {
+   "context": [
+    "夜半時分",
+    "看見鬼影"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "定睛再看",
+     "prob": 0.68,
+     "next": "C_L2E"
+    },
+    {
+     "kind": "word",
+     "text": "拉上窗簾",
+     "prob": 0.17,
+     "next": "C_L2F"
+    },
+    {
+     "kind": "word",
+     "text": "拍下照片",
+     "prob": 0.1,
+     "next": "C_L2G"
+    },
+    {
+     "kind": "word",
+     "text": "轉身逃跑",
+     "prob": 0.05,
+     "next": "C_L2H"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L1C": {
+   "context": [
+    "夜半時分",
+    "撿到珍珠奶茶"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "插上吸管",
+     "prob": 0.62,
+     "next": "C_L2I"
+    },
+    {
+     "kind": "word",
+     "text": "檢查成分表",
+     "prob": 0.2,
+     "next": "C_L2J"
+    },
+    {
+     "kind": "word",
+     "text": "拍照打卡",
+     "prob": 0.12,
+     "next": "C_L2K"
+    },
+    {
+     "kind": "word",
+     "text": "懷疑是陷阱",
+     "prob": 0.06,
+     "next": "C_L2L"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L1D": {
+   "context": [
+    "夜半時分",
+    "窗外傳來笑聲"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "探頭查看",
+     "prob": 0.7,
+     "next": "C_L2M"
+    },
+    {
+     "kind": "word",
+     "text": "關上所有窗戶",
+     "prob": 0.14,
+     "next": "C_L2N"
+    },
+    {
+     "kind": "word",
+     "text": "播放白噪音",
+     "prob": 0.11,
+     "next": "C_L2O"
+    },
+    {
+     "kind": "word",
+     "text": "跟著笑出聲",
+     "prob": 0.05,
+     "next": "C_L2P"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2A": {
+   "context": [
+    "夜半時分",
+    "聽見敲門",
+    "打開門縫"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "看見外賣員",
+     "prob": 0.74,
+     "next": "C_L3A"
+    },
+    {
+     "kind": "word",
+     "text": "門外空無一人",
+     "prob": 0.13,
+     "next": "C_L3B"
+    },
+    {
+     "kind": "word",
+     "text": "收到匿名包裹",
+     "prob": 0.08,
+     "next": "C_L3C"
+    },
+    {
+     "kind": "word",
+     "text": "門把自動轉動",
+     "prob": 0.05,
+     "next": "C_L3D"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2B": {
+   "context": [
+    "夜半時分",
+    "聽見敲門",
+    "裝作沒聽見"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "敲門聲加劇",
+     "prob": 0.66,
+     "next": "C_L3E"
+    },
+    {
+     "kind": "word",
+     "text": "手機收到訊息",
+     "prob": 0.18,
+     "next": "C_L3F"
+    },
+    {
+     "kind": "word",
+     "text": "鄰居傳來敲牆",
+     "prob": 0.11,
+     "next": "C_L3G"
+    },
+    {
+     "kind": "word",
+     "text": "突然安靜下來",
+     "prob": 0.05,
+     "next": "C_L3H"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2C": {
+   "context": [
+    "夜半時分",
+    "聽見敲門",
+    "拿起掃把防身"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "掃把斷成兩截",
+     "prob": 0.6,
+     "next": "C_L3I"
+    },
+    {
+     "kind": "word",
+     "text": "門被輕輕推開",
+     "prob": 0.22,
+     "next": "C_L3J"
+    },
+    {
+     "kind": "word",
+     "text": "發現是室友惡作劇",
+     "prob": 0.12,
+     "next": "C_L3K"
+    },
+    {
+     "kind": "word",
+     "text": "掃把變成光劍",
+     "prob": 0.06,
+     "next": "C_L3L"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2D": {
+   "context": [
+    "夜半時分",
+    "聽見敲門",
+    "開始直播求援"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "觀眾刷屏快跑",
+     "prob": 0.58,
+     "next": "C_L3M"
+    },
+    {
+     "kind": "word",
+     "text": "彈幕說是劇本",
+     "prob": 0.24,
+     "next": "C_L3N"
+    },
+    {
+     "kind": "word",
+     "text": "直播間被封禁",
+     "prob": 0.12,
+     "next": "C_L3O"
+    },
+    {
+     "kind": "word",
+     "text": "收到斗內通知",
+     "prob": 0.06,
+     "next": "C_L3P"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2E": {
+   "context": [
+    "夜半時分",
+    "看見鬼影",
+    "定睛再看"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "鬼影消失",
+     "prob": 0.7,
+     "next": "C_L3Q"
+    },
+    {
+     "kind": "word",
+     "text": "鬼影靠近",
+     "prob": 0.15,
+     "next": "C_L3R"
+    },
+    {
+     "kind": "word",
+     "text": "原來是衣架",
+     "prob": 0.1,
+     "next": "C_L3S"
+    },
+    {
+     "kind": "word",
+     "text": "鬼影開始說話",
+     "prob": 0.05,
+     "next": "C_L3T"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2F": {
+   "context": [
+    "夜半時分",
+    "看見鬼影",
+    "拉上窗簾"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "窗簾後有腳步",
+     "prob": 0.67,
+     "next": "C_L3U"
+    },
+    {
+     "kind": "word",
+     "text": "一切恢復平靜",
+     "prob": 0.19,
+     "next": "C_L3V"
+    },
+    {
+     "kind": "word",
+     "text": "窗簾自行拉開",
+     "prob": 0.09,
+     "next": "C_L3W"
+    },
+    {
+     "kind": "word",
+     "text": "發現貓咪搗蛋",
+     "prob": 0.05,
+     "next": "C_L3X"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2G": {
+   "context": [
+    "夜半時分",
+    "看見鬼影",
+    "拍下照片"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "照片出現重影",
+     "prob": 0.55,
+     "next": "C_L3Y"
+    },
+    {
+     "kind": "word",
+     "text": "相機當機",
+     "prob": 0.25,
+     "next": "C_L3Z"
+    },
+    {
+     "kind": "word",
+     "text": "拍到清晰人臉",
+     "prob": 0.14,
+     "next": "C_L4A"
+    },
+    {
+     "kind": "word",
+     "text": "雲端自動備份",
+     "prob": 0.06,
+     "next": "C_L4B"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2H": {
+   "context": [
+    "夜半時分",
+    "看見鬼影",
+    "轉身逃跑"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "絆倒在地",
+     "prob": 0.63,
+     "next": "C_L4C"
+    },
+    {
+     "kind": "word",
+     "text": "衝出大門",
+     "prob": 0.2,
+     "next": "C_L4D"
+    },
+    {
+     "kind": "word",
+     "text": "躲進衣櫃",
+     "prob": 0.12,
+     "next": "C_L4E"
+    },
+    {
+     "kind": "word",
+     "text": "喊叫鄰居幫忙",
+     "prob": 0.05,
+     "next": "C_L4F"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2I": {
+   "context": [
+    "夜半時分",
+    "撿到珍珠奶茶",
+    "插上吸管"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "味道異常甜美",
+     "prob": 0.72,
+     "next": "C_L4G"
+    },
+    {
+     "kind": "word",
+     "text": "珍珠會自己動",
+     "prob": 0.12,
+     "next": "C_L4H"
+    },
+    {
+     "kind": "word",
+     "text": "杯身寫著警告",
+     "prob": 0.11,
+     "next": "C_L4I"
+    },
+    {
+     "kind": "word",
+     "text": "喝完整個清醒",
+     "prob": 0.05,
+     "next": "C_L4J"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2J": {
+   "context": [
+    "夜半時分",
+    "撿到珍珠奶茶",
+    "檢查成分表"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "成分表空白",
+     "prob": 0.61,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "發現過期標籤",
+     "prob": 0.21,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "查無品牌資訊",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "竟是限定聯名",
+     "prob": 0.06,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2K": {
+   "context": [
+    "夜半時分",
+    "撿到珍珠奶茶",
+    "拍照打卡"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "社群瘋傳",
+     "prob": 0.69,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "被認出住址",
+     "prob": 0.14,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "收到品牌邀約",
+     "prob": 0.11,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "照片自動消失",
+     "prob": 0.06,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2L": {
+   "context": [
+    "夜半時分",
+    "撿到珍珠奶茶",
+    "懷疑是陷阱"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "奶茶開始發光",
+     "prob": 0.52,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "杯底有紙條",
+     "prob": 0.28,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "果然是惡作劇",
+     "prob": 0.14,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "陷阱啟動了",
+     "prob": 0.06,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2M": {
+   "context": [
+    "夜半時分",
+    "窗外傳來笑聲",
+    "探頭查看"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "看見鄰居遛狗",
+     "prob": 0.76,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "笑聲來自對樓",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "空氣突然變冷",
+     "prob": 0.08,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "有人招手",
+     "prob": 0.04,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2N": {
+   "context": [
+    "夜半時分",
+    "窗外傳來笑聲",
+    "關上所有窗戶"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "屋內更安靜",
+     "prob": 0.7,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "玻璃出現裂痕",
+     "prob": 0.15,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "電話鈴響起",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "笑聲從牆內傳出",
+     "prob": 0.05,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2O": {
+   "context": [
+    "夜半時分",
+    "窗外傳來笑聲",
+    "播放白噪音"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "成功蓋過笑聲",
+     "prob": 0.73,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "白噪音夾雜低語",
+     "prob": 0.14,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "鄰居敲門抗議",
+     "prob": 0.09,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "音響自動關閉",
+     "prob": 0.04,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L2P": {
+   "context": [
+    "夜半時分",
+    "窗外傳來笑聲",
+    "跟著笑出聲"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "笑聲同步呼應",
+     "prob": 0.48,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "鄰居以為瘋了",
+     "prob": 0.27,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "笑聲戛然而止",
+     "prob": 0.18,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "收到匿名讚賞",
+     "prob": 0.07,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3A": {
+   "context": [
+    "聽見敲門",
+    "打開門縫",
+    "看見外賣員"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "外賣員遞上餐點",
+     "prob": 0.8,
+     "next": "C_L5M"
+    },
+    {
+     "kind": "word",
+     "text": "外賣員面無表情",
+     "prob": 0.1,
+     "next": "C_L5N"
+    },
+    {
+     "kind": "word",
+     "text": "外賣員轉身消失",
+     "prob": 0.06,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "故事告一段落",
+     "prob": 0.04
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3B": {
+   "context": [
+    "聽見敲門",
+    "打開門縫",
+    "門外空無一人"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "地上有泥濘腳印",
+     "prob": 0.65,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "門鈴再次響起",
+     "prob": 0.2,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "收到延遲簡訊",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "夜色歸於沉寂",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3C": {
+   "context": [
+    "聽見敲門",
+    "打開門縫",
+    "收到匿名包裹"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "包裹沒有寄件人",
+     "prob": 0.58,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "拆開是空白紙",
+     "prob": 0.22,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "裡面是珍珠奶茶",
+     "prob": 0.14,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "謎團暫時塵埃落定",
+     "prob": 0.06
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3D": {
+   "context": [
+    "聽見敲門",
+    "打開門縫",
+    "門把自動轉動"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "門緩緩打開",
+     "prob": 0.55,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "門把停止轉動",
+     "prob": 0.25,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "門外傳來嘆息",
+     "prob": 0.14,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "一切回歸日常",
+     "prob": 0.06
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3E": {
+   "context": [
+    "聽見敲門",
+    "裝作沒聽見",
+    "敲門聲加劇"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "門板出現裂痕",
+     "prob": 0.6,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "敲門變成敲牆",
+     "prob": 0.22,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "敲門聲有節奏",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "黎明終於到來",
+     "prob": 0.06
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3F": {
+   "context": [
+    "聽見敲門",
+    "裝作沒聽見",
+    "手機收到訊息"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "訊息寫著別開門",
+     "prob": 0.75,
+     "next": "C_L6B"
+    },
+    {
+     "kind": "word",
+     "text": "訊息是空白",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "號碼無法回撥",
+     "prob": 0.08,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你選擇結束這一夜",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3G": {
+   "context": [
+    "聽見敲門",
+    "裝作沒聽見",
+    "鄰居傳來敲牆"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "鄰居也聽見了",
+     "prob": 0.7,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "牆壁開始震動",
+     "prob": 0.15,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "管理員前來查看",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "喧囂漸漸散去",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3H": {
+   "context": [
+    "聽見敲門",
+    "裝作沒聽見",
+    "突然安靜下來"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "你鬆了一口氣",
+     "prob": 0.78,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "燈光忽明忽暗",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "冰箱門自己打開",
+     "prob": 0.06,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "平靜持續到清晨",
+     "prob": 0.04
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3I": {
+   "context": [
+    "聽見敲門",
+    "拿起掃把防身",
+    "掃把斷成兩截"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "斷裂聲嚇到你",
+     "prob": 0.64,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "門外傳來掌聲",
+     "prob": 0.2,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "掃把復原了",
+     "prob": 0.11,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你決定就此作罷",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3J": {
+   "context": [
+    "聽見敲門",
+    "拿起掃把防身",
+    "門被輕輕推開"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "門縫滲入冷風",
+     "prob": 0.62,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "看見熟悉身影",
+     "prob": 0.22,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "門又關上了",
+     "prob": 0.11,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "驚魂一夜結束",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3K": {
+   "context": [
+    "聽見敲門",
+    "拿起掃把防身",
+    "發現是室友惡作劇"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "室友哈哈大笑",
+     "prob": 0.82,
+     "next": "C_L6Q"
+    },
+    {
+     "kind": "word",
+     "text": "室友遞上奶茶",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "室友開始直播",
+     "prob": 0.05,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "虛驚一場收場",
+     "prob": 0.03
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3L": {
+   "context": [
+    "聽見敲門",
+    "拿起掃把防身",
+    "掃把變成光劍"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "光劍照亮走廊",
+     "prob": 0.45,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "光劍突然熄滅",
+     "prob": 0.3,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "鄰居報警",
+     "prob": 0.18,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "傳說就此誕生",
+     "prob": 0.07
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3M": {
+   "context": [
+    "聽見敲門",
+    "開始直播求援",
+    "觀眾刷屏快跑"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "觀眾說看到影子",
+     "prob": 0.55,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "直播訊號中斷",
+     "prob": 0.25,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "彈幕集體沉默",
+     "prob": 0.14,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你關閉了鏡頭",
+     "prob": 0.06
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3N": {
+   "context": [
+    "聽見敲門",
+    "開始直播求援",
+    "彈幕說是劇本"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "觀眾揭穿破綻",
+     "prob": 0.68,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "劇本越寫越離譜",
+     "prob": 0.18,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "粉絲數暴增",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "鬧劇圓滿落幕",
+     "prob": 0.04
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3O": {
+   "context": [
+    "聽見敲門",
+    "開始直播求援",
+    "直播間被封禁"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "平台發來警告",
+     "prob": 0.6,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "觀眾轉戰其他台",
+     "prob": 0.22,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你決定下播",
+     "prob": 0.13,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "直播生涯暫停",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3P": {
+   "context": [
+    "聽見敲門",
+    "開始直播求援",
+    "收到斗內通知"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "斗內者要求加碼",
+     "prob": 0.5,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "斗內訊息很詭異",
+     "prob": 0.28,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你拒絕了邀請",
+     "prob": 0.15,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你關機睡覺去了",
+     "prob": 0.07
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3Q": {
+   "context": [
+    "看見鬼影",
+    "定睛再看",
+    "鬼影消失"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "你安心入睡",
+     "prob": 0.8,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "窗外出現微光",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "鬧鐘響起",
+     "prob": 0.07,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "夜色悄然落幕",
+     "prob": 0.03
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3R": {
+   "context": [
+    "看見鬼影",
+    "定睛再看",
+    "鬼影靠近"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "鬼影貼近玻璃",
+     "prob": 0.52,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你閉上雙眼",
+     "prob": 0.28,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "鬼影伸出手",
+     "prob": 0.14,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "一切歸於黑暗",
+     "prob": 0.06
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3S": {
+   "context": [
+    "看見鬼影",
+    "定睛再看",
+    "原來是衣架"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "你自嘲一笑",
+     "prob": 0.85,
+     "next": "C_L7O"
+    },
+    {
+     "kind": "word",
+     "text": "衣架又倒了",
+     "prob": 0.08,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "決定整理房間",
+     "prob": 0.05,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "鬧劇就此收場",
+     "prob": 0.02
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3T": {
+   "context": [
+    "看見鬼影",
+    "定睛再看",
+    "鬼影開始說話"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "鬼影說出你的名字",
+     "prob": 0.4,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "鬼影遞來奶茶",
+     "prob": 0.3,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "鬼影轉身離去",
+     "prob": 0.22,
+     "next": "C_L7T"
+    },
+    {
+     "kind": "end",
+     "text": "你永遠記得這夜",
+     "prob": 0.08
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3U": {
+   "context": [
+    "看見鬼影",
+    "拉上窗簾",
+    "窗簾後有腳步"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "腳步聲遠去",
+     "prob": 0.72,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "腳步停在門口",
+     "prob": 0.16,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "窗簾無風自動",
+     "prob": 0.08,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你拉緊被角",
+     "prob": 0.04
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3V": {
+   "context": [
+    "看見鬼影",
+    "拉上窗簾",
+    "一切恢復平靜"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "你終於入睡",
+     "prob": 0.83,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "夢見敲門聲",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "清晨陽光灑入",
+     "prob": 0.05,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "平靜的一夜",
+     "prob": 0.02
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3W": {
+   "context": [
+    "看見鬼影",
+    "拉上窗簾",
+    "窗簾自行拉開"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "窗外空無一物",
+     "prob": 0.6,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "看見對樓燈光",
+     "prob": 0.22,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "冷風灌入室內",
+     "prob": 0.13,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你關上窗簾",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3X": {
+   "context": [
+    "看見鬼影",
+    "拉上窗簾",
+    "發現貓咪搗蛋"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "貓咪蹭你小腿",
+     "prob": 0.88,
+     "next": "C_L8D"
+    },
+    {
+     "kind": "word",
+     "text": "貓咪打翻奶茶",
+     "prob": 0.07,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "貓咪叼走掃把",
+     "prob": 0.03,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "萌寵治癒收場",
+     "prob": 0.02
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3Y": {
+   "context": [
+    "看見鬼影",
+    "拍下照片",
+    "照片出現重影"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "重影逐漸清晰",
+     "prob": 0.5,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "照片自動刪除",
+     "prob": 0.28,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你備份到雲端",
+     "prob": 0.15,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "證據消失無蹤",
+     "prob": 0.07
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L3Z": {
+   "context": [
+    "看見鬼影",
+    "拍下照片",
+    "相機當機"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "重開相機成功",
+     "prob": 0.65,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "相機徹底報廢",
+     "prob": 0.2,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "改用平板拍攝",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你放棄取證",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4A": {
+   "context": [
+    "看見鬼影",
+    "拍下照片",
+    "拍到清晰人臉"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "人臉似曾相識",
+     "prob": 0.55,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "人臉開始模糊",
+     "prob": 0.28,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你刪除了照片",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "記憶漸漸褪色",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4B": {
+   "context": [
+    "看見鬼影",
+    "拍下照片",
+    "雲端自動備份"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "雲端顯示異常",
+     "prob": 0.58,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "備份完好無損",
+     "prob": 0.25,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "收到系統通知",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你關閉了通知",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4C": {
+   "context": [
+    "看見鬼影",
+    "轉身逃跑",
+    "絆倒在地"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "膝蓋擦傷流血",
+     "prob": 0.62,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "手機摔碎螢幕",
+     "prob": 0.22,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你爬起繼續跑",
+     "prob": 0.11,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你決定報警",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4D": {
+   "context": [
+    "看見鬼影",
+    "轉身逃跑",
+    "衝出大門"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "電梯剛好到達",
+     "prob": 0.7,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "樓梯間很暗",
+     "prob": 0.18,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "鄰居開門張望",
+     "prob": 0.08,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你逃到街上",
+     "prob": 0.04
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4E": {
+   "context": [
+    "看見鬼影",
+    "轉身逃跑",
+    "躲進衣櫃"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "衣櫃裡很悶",
+     "prob": 0.6,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "聽見腳步靠近",
+     "prob": 0.25,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "手機沒訊號",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你蜷縮到天亮",
+     "prob": 0.05
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4F": {
+   "context": [
+    "看見鬼影",
+    "轉身逃跑",
+    "喊叫鄰居幫忙"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "鄰居前來查看",
+     "prob": 0.75,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "無人回應",
+     "prob": 0.14,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "保安上樓巡邏",
+     "prob": 0.08,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "眾人散去",
+     "prob": 0.03
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4G": {
+   "context": [
+    "撿到珍珠奶茶",
+    "插上吸管",
+    "味道異常甜美"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "你喝到見底",
+     "prob": 0.78,
+     "next": "C_L9E"
+    },
+    {
+     "kind": "word",
+     "text": "甜味讓你暈眩",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你分享給室友",
+     "prob": 0.07,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "奶茶空杯收場",
+     "prob": 0.03
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4H": {
+   "context": [
+    "撿到珍珠奶茶",
+    "插上吸管",
+    "珍珠會自己動"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "珍珠排列成字",
+     "prob": 0.42,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你倒掉奶茶",
+     "prob": 0.33,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "珍珠跳出杯子",
+     "prob": 0.18,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你再也不喝珍奶",
+     "prob": 0.07
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4I": {
+   "context": [
+    "撿到珍珠奶茶",
+    "插上吸管",
+    "杯身寫著警告"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "警告寫著別喝",
+     "prob": 0.68,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你還是喝了",
+     "prob": 0.18,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你拍照存證",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "你扔進垃圾桶",
+     "prob": 0.04
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L4J": {
+   "context": [
+    "撿到珍珠奶茶",
+    "插上吸管",
+    "喝完整個清醒"
+   ],
+   "choices": [
+    {
+     "kind": "word",
+     "text": "你精神百倍",
+     "prob": 0.8,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你徹夜未眠",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你開始寫程式",
+     "prob": 0.06,
+     "next": "ENDING"
+    },
+    {
+     "kind": "end",
+     "text": "天亮時你完成了專案",
+     "prob": 0.02
+    }
+   ],
+   "reviewed": false
+  },
+  "ENDING": {
+   "context": [],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "故事告一段落",
+     "prob": 0.4
+    },
+    {
+     "kind": "end",
+     "text": "夜色歸於沉寂",
+     "prob": 0.3
+    },
+    {
+     "kind": "end",
+     "text": "一切回歸日常",
+     "prob": 0.2
+    },
+    {
+     "kind": "end",
+     "text": "黎明終於到來",
+     "prob": 0.1
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L5M": {
+   "context": [
+    "打開門縫",
+    "看見外賣員",
+    "外賣員遞上餐點"
+   ],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "你滿意地關上門",
+     "prob": 0.85
+    },
+    {
+     "kind": "word",
+     "text": "餐點溫度異常",
+     "prob": 0.08,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "外賣單沒有名字",
+     "prob": 0.05,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你給了五星評價",
+     "prob": 0.02,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L5N": {
+   "context": [
+    "打開門縫",
+    "看見外賣員",
+    "外賣員面無表情"
+   ],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "你不敢接過餐點",
+     "prob": 0.7
+    },
+    {
+     "kind": "word",
+     "text": "外賣員微笑離開",
+     "prob": 0.15,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你關上防盜鏈",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你錄下全過程",
+     "prob": 0.05,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L6B": {
+   "context": [
+    "裝作沒聽見",
+    "手機收到訊息",
+    "訊息寫著別開門"
+   ],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "你選擇相信訊息",
+     "prob": 0.75
+    },
+    {
+     "kind": "word",
+     "text": "你還是開了門",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你回覆了問號",
+     "prob": 0.08,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "訊息自動刪除",
+     "prob": 0.05,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L6Q": {
+   "context": [
+    "拿起掃把防身",
+    "發現是室友惡作劇",
+    "室友哈哈大笑"
+   ],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "你們一起喝奶茶",
+     "prob": 0.8
+    },
+    {
+     "kind": "word",
+     "text": "室友說還有續集",
+     "prob": 0.12,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你們開始打遊戲",
+     "prob": 0.05,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你決定搬家",
+     "prob": 0.03,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L7O": {
+   "context": [
+    "定睛再看",
+    "原來是衣架",
+    "你自嘲一笑"
+   ],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "你關燈睡覺",
+     "prob": 0.9
+    },
+    {
+     "kind": "word",
+     "text": "你整理衣架",
+     "prob": 0.06,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你發了則貼文",
+     "prob": 0.03,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你訂了外賣",
+     "prob": 0.01,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L7T": {
+   "context": [
+    "定睛再看",
+    "鬼影開始說話",
+    "鬼影轉身離去"
+   ],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "鬼影消失在夜色中",
+     "prob": 0.65
+    },
+    {
+     "kind": "word",
+     "text": "你追出窗外",
+     "prob": 0.2,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你寫下這段經歷",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你開始相信靈異",
+     "prob": 0.05,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L8D": {
+   "context": [
+    "拉上窗簾",
+    "發現貓咪搗蛋",
+    "貓咪蹭你小腿"
+   ],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "你抱著貓咪入睡",
+     "prob": 0.88
+    },
+    {
+     "kind": "word",
+     "text": "貓咪夜遊外出",
+     "prob": 0.07,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你開罐頭犒賞",
+     "prob": 0.04,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你拍下萌照",
+     "prob": 0.01,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  },
+  "C_L9E": {
+   "context": [
+    "插上吸管",
+    "味道異常甜美",
+    "你喝到見底"
+   ],
+   "choices": [
+    {
+     "kind": "end",
+     "text": "空杯見底，故事結束",
+     "prob": 0.82
+    },
+    {
+     "kind": "word",
+     "text": "你再點一杯",
+     "prob": 0.1,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你感到心悸",
+     "prob": 0.05,
+     "next": "ENDING"
+    },
+    {
+     "kind": "word",
+     "text": "你寫下食記",
+     "prob": 0.03,
+     "next": "ENDING"
+    }
+   ],
+   "reviewed": false
+  }
+ }
+}
