@@ -46,7 +46,6 @@ export type EatTokenResult = {
   session: GameSession;
   evictedToken: string | null;
   isEos: boolean;
-  stepFailed?: boolean;
 };
 
 export function processTokenEaten(

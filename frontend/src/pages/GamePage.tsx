@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { isApiEnabled } from "../api/client";
-import { finalizeGame } from "../api/gameApi";
-import { usePlayingSessionExit } from "../hooks/usePlayingSessionExit";
 import { createPlacedFoods, GameCanvas } from "../components/game/GameCanvas";
 import { LiveDashboard } from "../components/dashboard/LiveDashboard";
 import { Footer } from "../components/layout/Footer";
@@ -21,11 +18,8 @@ export function GamePage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { mode = "classic", model = "qwen" } = (location.state as LocationState) ?? {};
-  const useApi = isApiEnabled();
   const {
     session,
-    sessionLoading,
-    cacheHitPercent,
     fpsStats,
     recordFps,
     startSession,
@@ -37,15 +31,7 @@ export function GamePage() {
 
   const [placedFoods, setPlacedFoods] = useState<PlacedFood[]>([]);
   const [gameOverMessage, setGameOverMessage] = useState<string | null>(null);
-  const [finalizing, setFinalizing] = useState(false);
   const engineRef = useRef<SnakeEngine | null>(null);
-  const skipExitFinalizeRef = useRef(false);
-
-  usePlayingSessionExit({
-    enabled: useApi,
-    session,
-    skipFinalizeRef: skipExitFinalizeRef,
-  });
 
   useEffect(() => {
     if (!session) {
@@ -78,18 +64,12 @@ export function GamePage() {
   }, [session?.nextTokens, session?.status, spawnFoods]);
 
   const handleEatFood = useCallback(
-    async (food: PlacedFood) => {
-      const result = await eatToken(food);
+    (food: PlacedFood) => {
+      const result = eatToken(food);
       if (!result) {
         return;
       }
-      if (result.stepFailed) {
-        skipExitFinalizeRef.current = true;
-        navigate(`/result/${result.session.sessionId}`, { replace: true });
-        return;
-      }
       if (result.isEos) {
-        skipExitFinalizeRef.current = true;
         setPlacedFoods([]);
         navigate(`/result/${result.session.sessionId}`, { replace: true });
         return;
@@ -113,39 +93,18 @@ export function GamePage() {
     [session?.status, session?.nextTokens, spawnFoods],
   );
 
-  const handleCollision = useCallback(async () => {
+  const handleCollision = useCallback(() => {
     if (!session) {
       return;
     }
-
-    if (useApi) {
-      setFinalizing(true);
-      setGameOverMessage("撞牆或咬到自己！正在產生結算報告…");
-      skipExitFinalizeRef.current = true;
-      try {
-        await finalizeGame({
-          session_id: session.sessionId,
-          completion_type: "collision",
-          failure_reason: "collision",
-        });
-        navigate(`/result/${session.sessionId}`, { replace: true });
-      } catch {
-        setGameOverMessage("結算失敗，請重試或返回首頁。");
-        setFinalizing(false);
-        skipExitFinalizeRef.current = false;
-      }
-      return;
-    }
-
     triggerGameOver();
     setGameOverMessage("撞牆或咬到自己！遊戲結束。");
     navigate(`/result/${session.sessionId}`, { replace: true });
-  }, [session, useApi, navigate, triggerGameOver]);
+  }, [session, navigate, triggerGameOver]);
 
   const handleRetry = useCallback(() => {
     resetSession();
     setGameOverMessage(null);
-    setFinalizing(false);
     engineRef.current = null;
     startSession(session?.mode ?? mode, session?.model ?? model);
   }, [resetSession, startSession, session, mode, model]);
@@ -155,12 +114,12 @@ export function GamePage() {
     [session?.contextTokens],
   );
 
-  if (!session || sessionLoading) {
+  if (!session) {
     return <div className="loading-state">初始化遊戲中…</div>;
   }
 
   const showGameOver =
-    session.status === "COLLISION_FAILED" || finalizing || Boolean(gameOverMessage);
+    session.status === "COLLISION_FAILED" || Boolean(gameOverMessage);
 
   return (
     <div className="game-layout">
@@ -169,7 +128,6 @@ export function GamePage() {
         contextLength={Math.min(session.contextTokens.length, MAX_SNAKE_LENGTH)}
         mode={session.mode}
         model={session.model}
-        cacheHit={cacheHitPercent}
         onModelChange={setModel}
       />
 
@@ -188,16 +146,12 @@ export function GamePage() {
           {showGameOver && (
             <div className="game-over-panel">
               <p>{gameOverMessage}</p>
-              {!finalizing && (
-                <>
-                  <button type="button" onClick={handleRetry}>
-                    重試
-                  </button>
-                  <button type="button" onClick={() => navigate("/")}>
-                    返回首頁
-                  </button>
-                </>
-              )}
+              <button type="button" onClick={handleRetry}>
+                重試
+              </button>
+              <button type="button" onClick={() => navigate("/")}>
+                返回首頁
+              </button>
             </div>
           )}
         </section>

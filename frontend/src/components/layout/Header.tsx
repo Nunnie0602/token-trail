@@ -8,7 +8,6 @@ type HeaderProps = {
   contextLength: number;
   mode: GameMode;
   model: ModelProfile;
-  cacheHit?: number;
   onModelChange?: (model: ModelProfile) => void;
 };
 
@@ -22,7 +21,6 @@ export function Header({
   contextLength,
   mode,
   model,
-  cacheHit = 100,
   onModelChange,
 }: HeaderProps) {
   const profiles = loadModelProfiles();
@@ -41,7 +39,6 @@ export function Header({
           CONTEXT: {String(contextLength).padStart(2, "0")}/{MAX_SNAKE_LENGTH}
         </span>
         <span>DECODING MODE: {MODE_LABEL[mode]}</span>
-        <span>CACHE HIT: {cacheHit}%</span>
       </div>
       {onModelChange && (
         <div className="model-switch">

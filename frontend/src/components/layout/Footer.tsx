@@ -18,7 +18,6 @@ export function Footer({ fpsStats, model }: FooterProps) {
     <footer className="app-footer">
       <span>FPS: {fpsLabel}</span>
       <span>ENGINE: {engineLabel}</span>
-      <span>REFRESH OVER HTTP POST</span>
     </footer>
   );
 }

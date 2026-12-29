@@ -1,8 +1,6 @@
 import { useCallback, useState, type ChangeEvent } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { isApiEnabled } from "../../api/client";
-import { submitLeaderboard } from "../../api/gameApi";
 import {
   generateDefaultPlayerName,
   PLAYER_NAME_MAX_LENGTH,
@@ -40,13 +38,7 @@ export function ResultOverlay({
     [],
   );
 
-  const handleSubmitLeaderboard = useCallback(async () => {
-    if (isApiEnabled()) {
-      await submitLeaderboard(playerName, session.score, session.sessionId);
-      setSubmitStatus("submitted");
-      return;
-    }
-
+  const handleSubmitLeaderboard = useCallback(() => {
     const entry = {
       name: playerName,
       score: session.score,
@@ -104,7 +96,7 @@ export function ResultOverlay({
                 disabled={!playerName || submitStatus === "submitted"}
                 data-testid="submit-leaderboard-btn"
               >
-                {submitStatus === "submitted" ? "SUBMITTED" : "SUBMIT TO ZSET"}
+                {submitStatus === "submitted" ? "SUBMITTED" : "SUBMIT"}
               </button>
               <button
                 type="button"
