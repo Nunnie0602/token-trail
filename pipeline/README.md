@@ -1,0 +1,46 @@
+# 內容管線
+
+用聯發科的 [Llama-Breeze2-3B-Instruct](https://huggingface.co/MediaTek-Research/Llama-Breeze2-3B-Instruct) 離線產生 `content/story-graph.json`，再由人逐一審過。遊戲執行時不需要模型。
+
+需要 NVIDIA 顯示卡（8 GB 以上）、[uv](https://docs.astral.sh/uv/) 和約 10 GB 磁碟空間。以下指令都在 `pipeline/` 執行。
+
+## 重新生成
+
+```bash
+uv sync
+uv run hf download MediaTek-Research/Llama-Breeze2-3B-Instruct --revision 4676939e7acd0ba1546413ed590d259b730238ff --include "*.safetensors" "*.json" --local-dir .cache/breeze2-3b
+uv run python generate.py
+```
+
+在 GTX 1070 Ti 上約半小時。開頭、範例文、記憶長度和禁用詞在 `story.py`，圖的大小和機率溫度在 `grow.py`。已經審過的圖不會被蓋掉，除非加上 `--discard-review`。
+
+## 審查
+
+```bash
+uv run python review.py
+```
+
+打開 http://127.0.0.1:8765 ，逐一決定每個候選要保留還是刪除。每按一次「通過」就會存檔，可以隨時停下來。
+
+刪掉候選之後，補上新的選項再審一次：
+
+```bash
+uv run python generate.py --refill
+```
+
+## 怎麼產生的
+
+1. 每個開頭各長一張圖，一層是故事的一段，共 33 層，每層最多 8 段。
+2. 模型讀過走到某一段的故事（最多記得 12 段，和遊戲裡的蛇一樣），接著寫 12 種下一段。
+3. 過濾掉太長、重複、簡體字和禁用詞，每層留下 8 段，由同一層的節點共用。
+4. 模型算出每段接在後面的機率，溫度 3.0，再換算成幾個選項之間的百分比。
+5. 第 20 段起，模型覺得可以結束時加上「（完）」，第 28 段起一定可以結束。
+
+模型的權重直接載入標準的 Llama 類別，不執行下載回來的程式碼。
+
+## 檢查
+
+```bash
+uv run ruff check .
+uv run pytest
+```
