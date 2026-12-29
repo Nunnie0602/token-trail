@@ -1,0 +1,20 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "token-trail-footprints",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "d1_databases": [
+    {
+      "binding": "FOOTPRINTS",
+      "database_name": "token-trail-footprints",
+      // Replaced by the real id when the database is created for the first deploy.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // The only site whose pages may call this API.
+    "ALLOWED_ORIGIN": "http://localhost:5173"
+  }
+  // Secrets, set with `wrangler secret put`: SOURCE_SALT, ADMIN_TOKEN
+}
