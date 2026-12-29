@@ -35,17 +35,6 @@ export type ModelProfiles = {
   text_overrides: Record<GameMode, Record<string, string>>;
 };
 
-export type PersonalityType =
-  | "Greedy Searcher"
-  | "Chaos Explorer"
-  | "Balanced Navigator";
-
-export type PersonalityResult = {
-  type: PersonalityType;
-  averageProb: number;
-  description: string;
-};
-
 export type GameSession = {
   sessionId: string;
   mode: GameMode;

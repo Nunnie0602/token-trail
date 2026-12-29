@@ -6,7 +6,6 @@ import {
   processTokenEaten,
 } from "../src/services/gameSimulator";
 import { buildStoryText } from "../src/utils/storyBuilder";
-import { decodePersonality } from "../src/utils/personalityDecoder";
 import type { GameMode, GameSession, ModelProfile, TokenFood } from "../src/types/game";
 
 function pickToken(tokens: TokenFood[], preferEos = false): TokenFood {
@@ -53,7 +52,7 @@ function eatSyntheticTokens(count: number): GameSession {
 }
 
 describe("E2E regression (simulated)", () => {
-  it("P1-T14: classic mode plays to EOS with PRD narrative and personality", () => {
+  it("P1-T14: classic mode plays to EOS with PRD narrative", () => {
     const session = playUntilEos("classic", "qwen");
     expect(session.status).toBe("ENDED");
     expect(session.storyPath.length).toBeGreaterThan(1);
@@ -62,11 +61,6 @@ describe("E2E regression (simulated)", () => {
     const story = buildStoryText(session.storyPath);
     expect(story).toMatch(/^[^，]+，.+?\.\.\.\.\.\.。$/);
     expect(story).not.toMatch(/在『/);
-
-    const personality = decodePersonality(session.chosenProbs);
-    expect(["Greedy Searcher", "Chaos Explorer", "Balanced Navigator"]).toContain(
-      personality.type,
-    );
   });
 
 

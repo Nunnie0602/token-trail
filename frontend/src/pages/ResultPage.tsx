@@ -4,7 +4,6 @@ import { ResultOverlay } from "../components/result/ResultOverlay";
 import { Header } from "../components/layout/Header";
 import { Footer } from "../components/layout/Footer";
 import { MAX_SNAKE_LENGTH } from "../engine/constants";
-import { decodePersonality } from "../utils/personalityDecoder";
 import type { GameSession } from "../types/game";
 
 function isTerminalStatus(status: GameSession["status"]): boolean {
@@ -19,7 +18,6 @@ export function ResultPage() {
     return <Navigate to="/" replace />;
   }
 
-  const personality = decodePersonality(session.chosenProbs);
   const completionType = session.status === "ENDED" ? "eos" : "collision";
 
   return (
@@ -34,8 +32,6 @@ export function ResultPage() {
         <ResultOverlay
           session={session}
           completionType={completionType}
-          personalityType={personality.type}
-          personalityDescription={personality.description}
           onRetry={() => {
             const { mode, model } = session;
             resetSession();

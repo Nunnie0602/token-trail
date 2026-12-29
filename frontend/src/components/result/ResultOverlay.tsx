@@ -12,16 +12,12 @@ import type { GameCompletionType, GameSession } from "../../types/game";
 type ResultOverlayProps = {
   session: GameSession;
   completionType: GameCompletionType;
-  personalityType?: string;
-  personalityDescription?: string;
   onRetry?: () => void;
 };
 
 export function ResultOverlay({
   session,
   completionType,
-  personalityType,
-  personalityDescription,
   onRetry,
 }: ResultOverlayProps) {
   const story = buildStoryText(session.storyPath) || "故事尚未生成。";
@@ -64,16 +60,6 @@ export function ResultOverlay({
       <div className="result-panel">
         <p className="result-eyebrow">TECHNICAL STORY</p>
         <p className="result-story">&ldquo;{story}&rdquo;</p>
-        {personalityType && personalityDescription && (
-          <>
-            <hr />
-            <div className="result-personality" data-testid="personality-decoder">
-              <p className="result-eyebrow">PERSONALITY DECODER</p>
-              <p className="result-personality-type">{personalityType}</p>
-              <p className="result-personality-description">{personalityDescription}</p>
-            </div>
-          </>
-        )}
         <hr />
 
         {showLeaderboard ? (

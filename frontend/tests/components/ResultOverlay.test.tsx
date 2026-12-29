@@ -44,6 +44,7 @@ describe("ResultOverlay", () => {
     expect(screen.getByTestId("player-name-input")).toBeInTheDocument();
     expect(screen.getByTestId("submit-leaderboard-btn")).toBeInTheDocument();
     expect(screen.getByTestId("share-linkedin-btn")).toBeDisabled();
+    expect(screen.queryByTestId("personality-decoder")).not.toBeInTheDocument();
   });
 
   it("submits player name to local leaderboard mock", () => {
