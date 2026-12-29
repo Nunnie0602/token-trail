@@ -4,10 +4,10 @@ import { drawBoard, type BoardView } from "./drawBoard";
 
 type BoardCanvasProps = BoardView & {
   cell: number;
-  forgottenWords: ForgottenWord[];
+  forgottenWord: ForgottenWord | null;
 };
 
-export function BoardCanvas({ cell, forgottenWords, ...view }: BoardCanvasProps) {
+export function BoardCanvas({ cell, forgottenWord, ...view }: BoardCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { cols, rows } = view.board.grid;
   const width = cols * cell;
@@ -32,19 +32,19 @@ export function BoardCanvas({ cell, forgottenWords, ...view }: BoardCanvasProps)
   return (
     <div className="board" style={{ width, height }}>
       <canvas ref={canvasRef} style={{ width, height }} role="img" aria-label="遊戲地圖" />
-      {forgottenWords.map((word) => (
+      {forgottenWord && (
         <span
-          key={word.id}
+          key={forgottenWord.id}
           className="forgotten-word"
           style={{
             // Keep the label inside the board when the tail is near an edge.
-            left: `clamp(6.5em, ${(word.at.x + 0.5) * cell}px, calc(100% - 6.5em))`,
-            top: Math.max(cell, word.at.y * cell),
+            left: `clamp(6.5em, ${(forgottenWord.at.x + 0.5) * cell}px, calc(100% - 6.5em))`,
+            top: Math.max(cell, forgottenWord.at.y * cell),
           }}
         >
-          模型忘了「{word.text}」
+          模型忘了「{forgottenWord.text}」
         </span>
-      ))}
+      )}
     </div>
   );
 }

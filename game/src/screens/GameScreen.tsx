@@ -171,7 +171,7 @@ function Round({
           showOdds={showOdds}
           crashed={crashed}
           cell={cell}
-          forgottenWords={round.forgottenWords}
+          forgottenWord={round.forgottenWord}
         />
       </div>
       {phase === "ready" ? <StartHint opening={story.words[0]} /> : <Memory story={story} />}

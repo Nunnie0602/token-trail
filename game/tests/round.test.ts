@@ -32,7 +32,7 @@ describe("round", () => {
     }
     expect(round.board.snake).toHaveLength(3);
     expect(round.story.forgotten).toBe(2);
-    expect(round.forgottenWords.map((word) => word.text)).toEqual(["開頭一", "安全0"]);
+    expect(round.forgottenWord?.text).toBe("安全0");
   });
 
   it("is over after an ending word and after a crash", () => {

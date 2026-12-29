@@ -18,7 +18,8 @@ export type Round = {
   /** Counts steps, so the timer restarts after a step and not after a key press. */
   steps: number;
   gain: Gain | null;
-  forgottenWords: ForgottenWord[];
+  /** The latest one only: on a phone, more of them would hide the head. */
+  forgottenWord: ForgottenWord | null;
 };
 
 export type RoundAction =
@@ -26,8 +27,6 @@ export type RoundAction =
   | { type: "step" }
   | { type: "pause" }
   | { type: "resume" };
-
-const SHOWN_FORGOTTEN_WORDS = 3;
 
 function dealCards(graph: StoryGraph, story: Story, board: Board): Board {
   return placeCards(board, currentNode(graph, story).choices.length);
@@ -48,7 +47,7 @@ export function startRound(
     phase: "ready",
     steps: 0,
     gain: null,
-    forgottenWords: [],
+    forgottenWord: null,
   };
 }
 
@@ -79,18 +78,17 @@ function advance(round: Round): Round {
   }
 
   const { story, gain } = eatWord(round.graph, round.story, result.choice, round.memoryLimit);
-  const forgottenWords = result.forgotAt
-    ? [
-        ...round.forgottenWords,
-        { id: story.forgotten, text: story.words[story.forgotten - 1], at: result.forgotAt },
-      ].slice(-SHOWN_FORGOTTEN_WORDS)
-    : round.forgottenWords;
+  const forgottenWord = result.forgotAt && {
+    id: story.forgotten,
+    text: story.words[story.forgotten - 1],
+    at: result.forgotAt,
+  };
   return {
     ...round,
     steps,
     story,
     gain,
-    forgottenWords,
+    forgottenWord,
     phase: story.ended ? "over" : "playing",
     board: story.ended ? result.board : dealCards(round.graph, story, result.board),
   };

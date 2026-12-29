@@ -220,11 +220,11 @@ button.primary {
 
 .forgotten-word {
   position: absolute;
-  padding: 2px 6px;
-  background: #ecece7;
+  /* No background, so the snake and the cards stay visible underneath. */
   color: var(--mute);
   font-size: 14px;
   font-weight: 600;
+  text-shadow: 0 0 3px var(--ground), 0 0 3px var(--ground);
   white-space: nowrap;
   pointer-events: none;
   transform: translateX(-50%);
