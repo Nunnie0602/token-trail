@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import classicCorpus from "../src/data/classic.json";
 import {
-  applyModelOverrides,
   getNextTokens,
   loadCorpus,
   validateCorpus,
@@ -17,17 +16,6 @@ describe("corpusLoader", () => {
     expect(Object.keys(corpus.nodes).length).toBeGreaterThan(15);
   });
 
-  it("P1-T08: qing mode loads classical style corpus", () => {
-    const corpus = loadCorpus("qing");
-    expect(corpus.mode).toBe("qing");
-    expect(corpus.nodes.Q_INIT_01.next[0].text).toMatch(/叩|門/);
-    const geminiTokens = applyModelOverrides(
-      corpus.nodes.Q_INIT_01.next,
-      "qing",
-      "gemini",
-    );
-    expect(geminiTokens[0].text).not.toBe(corpus.nodes.Q_INIT_01.next[0].text);
-  });
 
   it("flags missing corpus nodes before enrichment", () => {
     expect(countResolvableMissingNodes(classicCorpus as Corpus)).toBeGreaterThan(

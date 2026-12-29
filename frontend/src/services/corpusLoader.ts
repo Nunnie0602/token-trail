@@ -1,5 +1,4 @@
 import classicCorpus from "../data/classic.json";
-import qingCorpus from "../data/qing.json";
 import modelProfiles from "../data/model-profiles.json";
 import { enrichCorpus, materializeStubNode } from "./corpusEnricher";
 import type {
@@ -12,7 +11,6 @@ import type {
 
 const CORPUS_MAP: Record<GameMode, Corpus> = {
   classic: enrichCorpus(classicCorpus as Corpus),
-  qing: enrichCorpus(qingCorpus as Corpus),
 };
 
 export function loadCorpus(mode: GameMode): Corpus {

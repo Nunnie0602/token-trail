@@ -1,4 +1,4 @@
-export type GameMode = "classic" | "qing";
+export type GameMode = "classic";
 export type ModelProfile = "qwen" | "gemini";
 export type GameStatus = "PLAYING" | "ENDED" | "COLLISION_FAILED";
 export type GameCompletionType = "eos" | "collision";

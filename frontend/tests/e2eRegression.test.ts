@@ -69,15 +69,6 @@ describe("E2E regression (simulated)", () => {
     );
   });
 
-  it("P1-T15: qing mode plays to EOS with classical corpus", () => {
-    const session = playUntilEos("qing", "qwen");
-    expect(session.status).toBe("ENDED");
-    expect(session.mode).toBe("qing");
-
-    const story = buildStoryText(session.storyPath);
-    expect(story.endsWith("......。")).toBe(true);
-    expect(session.nextTokens).toHaveLength(0);
-  });
 
   it("P1-T16: sliding window keeps context at 20 after eating 25 tokens", () => {
     const session = eatSyntheticTokens(25);
@@ -90,9 +81,6 @@ describe("E2E regression (simulated)", () => {
       { mode: "classic", nodeId: "INIT_01" },
       { mode: "classic", nodeId: "C_L1A" },
       { mode: "classic", nodeId: "C_L2A" },
-      { mode: "qing", nodeId: "Q_INIT_01" },
-      { mode: "qing", nodeId: "Q_L1A" },
-      { mode: "qing", nodeId: "Q_L2A" },
     ];
 
     for (const { mode, nodeId } of cases) {

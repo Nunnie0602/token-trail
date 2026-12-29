@@ -53,13 +53,13 @@ describe("ResultOverlay", () => {
       </MemoryRouter>,
     );
     const input = screen.getByTestId("player-name-input");
-    fireEvent.change(input, { target: { value: "低調的四庫全書編纂官" } });
+    fireEvent.change(input, { target: { value: "低調的石虎" } });
     fireEvent.click(screen.getByTestId("submit-leaderboard-btn"));
     expect(screen.getByText("SUBMITTED")).toBeInTheDocument();
     const stored = JSON.parse(
       localStorage.getItem("token-trail-leaderboard") ?? "[]",
     );
-    expect(stored[0].name).toBe("低調的四庫全書編纂官");
+    expect(stored[0].name).toBe("低調的石虎");
     expect(stored[0].score).toBe(120);
   });
 

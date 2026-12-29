@@ -13,7 +13,6 @@ type HeaderProps = {
 
 const MODE_LABEL: Record<GameMode, string> = {
   classic: "CLASSIC",
-  qing: "QING",
 };
 
 export function Header({
