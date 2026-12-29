@@ -49,38 +49,6 @@ button {
   color: #6b6b6b;
 }
 
-.model-select h2 {
-  margin: 0 0 1rem;
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  font-weight: 500;
-  color: #6b6b6b;
-}
-
-
-
-
-
-.model-grid button.active {
-  border-color: #1a1a1a;
-  background: #1a1a1a;
-  color: #ffffff;
-}
-
-
-.model-grid {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 2.5rem;
-}
-
-.model-grid button {
-  flex: 1;
-  padding: 0.75rem 1rem;
-  border: 1px solid #d4d4d0;
-  background: #ffffff;
-}
-
 .start-button {
   width: 100%;
   padding: 0.9rem 1.25rem;
@@ -127,26 +95,6 @@ button {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
-}
-
-.model-switch {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.model-switch button {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid #d4d4d0;
-  background: #ffffff;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-}
-
-.model-switch button.active {
-  background: #1a1a1a;
-  color: #ffffff;
-  border-color: #1a1a1a;
 }
 
 .game-main {

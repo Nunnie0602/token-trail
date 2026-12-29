@@ -12,26 +12,19 @@ import {
   processTokenEaten,
   type EatTokenResult,
 } from "../services/gameSimulator";
-import { getNextTokens } from "../services/corpusLoader";
 import {
   createInitialFpsStats,
   updateFpsStats,
   type FpsStats,
 } from "../utils/fpsStats";
-import type {
-  GameMode,
-  GameSession,
-  ModelProfile,
-  TokenFood,
-} from "../types/game";
+import type { GameMode, GameSession, TokenFood } from "../types/game";
 
 type GameContextValue = {
   session: GameSession | null;
   fpsStats: FpsStats;
   recordFps: (fps: number) => void;
-  startSession: (mode: GameMode, model: ModelProfile) => GameSession;
+  startSession: (mode: GameMode) => GameSession;
   eatToken: (food: TokenFood) => EatTokenResult | null;
-  setModel: (model: ModelProfile) => void;
   triggerGameOver: () => void;
   resetSession: () => void;
 };
@@ -47,8 +40,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const startSession = useCallback(
-    (mode: GameMode, model: ModelProfile): GameSession => {
-      const next = createGameSession(mode, model);
+    (mode: GameMode): GameSession => {
+      const next = createGameSession(mode);
       setSession(next);
       return next;
     },
@@ -67,18 +60,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     [session],
   );
 
-  const setModel = useCallback((model: ModelProfile) => {
-    setSession((current) => {
-      if (!current) {
-        return current;
-      }
-      const nextTokens = current.currentNodeId
-        ? getNextTokens(current.mode, model, current.currentNodeId) ?? []
-        : current.nextTokens;
-      return { ...current, model, nextTokens };
-    });
-  }, []);
-
   const triggerGameOver = useCallback(() => {
     setSession((current) => (current ? markGameOver(current) : current));
   }, []);
@@ -95,7 +76,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       recordFps,
       startSession,
       eatToken,
-      setModel,
       triggerGameOver,
       resetSession,
     }),
@@ -105,7 +85,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
       recordFps,
       startSession,
       eatToken,
-      setModel,
       triggerGameOver,
       resetSession,
     ],

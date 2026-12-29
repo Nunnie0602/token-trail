@@ -16,7 +16,6 @@ describe("corpusLoader", () => {
     expect(Object.keys(corpus.nodes).length).toBeGreaterThan(15);
   });
 
-
   it("flags missing corpus nodes before enrichment", () => {
     expect(countResolvableMissingNodes(classicCorpus as Corpus)).toBeGreaterThan(
       0,
@@ -26,7 +25,7 @@ describe("corpusLoader", () => {
   it("P1-T16: corpus graph sustains at least 25 non-EOS rounds", () => {
     let nodeId = "INIT_01";
     for (let round = 0; round < 25; round += 1) {
-      const next = getNextTokens("classic", "qwen", nodeId);
+      const next = getNextTokens("classic", nodeId);
       expect(next).not.toBeNull();
       expect(next).toHaveLength(4);
       const eaten = next!.find((token) => !token.is_eos);
@@ -36,8 +35,8 @@ describe("corpusLoader", () => {
   });
 
   it("returns cloned token arrays for stable React updates", () => {
-    const first = getNextTokens("classic", "qwen", "INIT_01");
-    const second = getNextTokens("classic", "qwen", "INIT_01");
+    const first = getNextTokens("classic", "INIT_01");
+    const second = getNextTokens("classic", "INIT_01");
     expect(first).not.toBe(second);
   });
 });

@@ -26,21 +26,20 @@ export function ResultPage() {
         score={session.score}
         contextLength={Math.min(session.contextTokens.length, MAX_SNAKE_LENGTH)}
         mode={session.mode}
-        model={session.model}
       />
       <main className="result-page-main">
         <ResultOverlay
           session={session}
           completionType={completionType}
           onRetry={() => {
-            const { mode, model } = session;
+            const { mode } = session;
             resetSession();
-            startSession(mode, model);
-            navigate("/game", { state: { mode, model }, replace: true });
+            startSession(mode);
+            navigate("/game", { state: { mode }, replace: true });
           }}
         />
       </main>
-      <Footer fpsStats={fpsStats} model={session.model} />
+      <Footer fpsStats={fpsStats} />
     </div>
   );
 }

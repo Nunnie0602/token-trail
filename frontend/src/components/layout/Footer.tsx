@@ -1,14 +1,10 @@
-import { loadModelProfiles } from "../../services/corpusLoader";
 import type { FpsStats } from "../../utils/fpsStats";
-import type { ModelProfile } from "../../types/game";
 
 type FooterProps = {
   fpsStats: FpsStats;
-  model: ModelProfile;
 };
 
-export function Footer({ fpsStats, model }: FooterProps) {
-  const engineLabel = loadModelProfiles().profiles[model].engine_label;
+export function Footer({ fpsStats }: FooterProps) {
   const fpsLabel =
     fpsStats.samples > 0
       ? `${fpsStats.current} (avg ${fpsStats.avg}, min ${fpsStats.min})`
@@ -17,7 +13,6 @@ export function Footer({ fpsStats, model }: FooterProps) {
   return (
     <footer className="app-footer">
       <span>FPS: {fpsLabel}</span>
-      <span>ENGINE: {engineLabel}</span>
     </footer>
   );
 }

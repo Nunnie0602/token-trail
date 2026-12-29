@@ -7,7 +7,6 @@ import type { GameSession } from "../../src/types/game";
 const endedSession: GameSession = {
   sessionId: "test-session",
   mode: "classic",
-  model: "qwen",
   status: "ENDED",
   score: 120,
   contextTokens: ["夜半", "聽見敲門"],

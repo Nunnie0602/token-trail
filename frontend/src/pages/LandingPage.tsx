@@ -1,12 +1,10 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { GameMode, ModelProfile } from "../types/game";
+import type { GameMode } from "../types/game";
 
 const MODE: GameMode = "classic";
 
 export function LandingPage() {
   const navigate = useNavigate();
-  const [model, setModel] = useState<ModelProfile>("qwen");
 
   return (
     <div className="landing-page">
@@ -18,30 +16,10 @@ export function LandingPage() {
         </p>
       </header>
 
-      <section className="model-select">
-        <h2>解碼引擎（靜態模擬）</h2>
-        <div className="model-grid">
-          <button
-            type="button"
-            className={model === "qwen" ? "active" : ""}
-            onClick={() => setModel("qwen")}
-          >
-            Qwen Mode
-          </button>
-          <button
-            type="button"
-            className={model === "gemini" ? "active" : ""}
-            onClick={() => setModel("gemini")}
-          >
-            Gemini Mode
-          </button>
-        </div>
-      </section>
-
       <button
         type="button"
         className="start-button"
-        onClick={() => navigate("/game", { state: { mode: MODE, model } })}
+        onClick={() => navigate("/game", { state: { mode: MODE } })}
       >
         Start Game
       </button>

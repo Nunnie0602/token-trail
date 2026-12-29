@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
-import type { GameMode, ModelProfile } from "../../types/game";
-import { loadModelProfiles } from "../../services/corpusLoader";
+import type { GameMode } from "../../types/game";
 import { MAX_SNAKE_LENGTH } from "../../engine/constants";
 
 type HeaderProps = {
   score: number;
   contextLength: number;
   mode: GameMode;
-  model: ModelProfile;
-  onModelChange?: (model: ModelProfile) => void;
 };
 
 const MODE_LABEL: Record<GameMode, string> = {
@@ -19,11 +16,7 @@ export function Header({
   score,
   contextLength,
   mode,
-  model,
-  onModelChange,
 }: HeaderProps) {
-  const profiles = loadModelProfiles();
-
   return (
     <header className="app-header">
       <div className="header-brand">
@@ -39,20 +32,6 @@ export function Header({
         </span>
         <span>DECODING MODE: {MODE_LABEL[mode]}</span>
       </div>
-      {onModelChange && (
-        <div className="model-switch">
-          {(Object.keys(profiles.profiles) as ModelProfile[]).map((key) => (
-            <button
-              key={key}
-              type="button"
-              className={model === key ? "active" : ""}
-              onClick={() => onModelChange(key)}
-            >
-              {profiles.profiles[key].label}
-            </button>
-          ))}
-        </div>
-      )}
     </header>
   );
 }

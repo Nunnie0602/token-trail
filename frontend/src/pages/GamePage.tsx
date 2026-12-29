@@ -7,24 +7,22 @@ import { Header } from "../components/layout/Header";
 import { MAX_SNAKE_LENGTH, GRID_COLS, GRID_ROWS } from "../engine/constants";
 import type { SnakeEngine } from "../engine/snakeEngine";
 import { useGame } from "../context/GameContext";
-import type { GameMode, ModelProfile, PlacedFood, TokenFood } from "../types/game";
+import type { GameMode, PlacedFood, TokenFood } from "../types/game";
 
 type LocationState = {
   mode?: GameMode;
-  model?: ModelProfile;
 };
 
 export function GamePage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { mode = "classic", model = "qwen" } = (location.state as LocationState) ?? {};
+  const { mode = "classic" } = (location.state as LocationState) ?? {};
   const {
     session,
     fpsStats,
     recordFps,
     startSession,
     eatToken,
-    setModel,
     triggerGameOver,
     resetSession,
   } = useGame();
@@ -35,9 +33,9 @@ export function GamePage() {
 
   useEffect(() => {
     if (!session) {
-      startSession(mode, model);
+      startSession(mode);
     }
-  }, [session, mode, model, startSession]);
+  }, [session, mode, startSession]);
 
   useEffect(() => {
     if (session?.status === "ENDED" && session.sessionId) {
@@ -106,8 +104,8 @@ export function GamePage() {
     resetSession();
     setGameOverMessage(null);
     engineRef.current = null;
-    startSession(session?.mode ?? mode, session?.model ?? model);
-  }, [resetSession, startSession, session, mode, model]);
+    startSession(session?.mode ?? mode);
+  }, [resetSession, startSession, session, mode]);
 
   const headText = useMemo(
     () => session?.contextTokens[session.contextTokens.length - 1] ?? "",
@@ -127,8 +125,6 @@ export function GamePage() {
         score={session.score}
         contextLength={Math.min(session.contextTokens.length, MAX_SNAKE_LENGTH)}
         mode={session.mode}
-        model={session.model}
-        onModelChange={setModel}
       />
 
       <main className="game-main">
@@ -162,7 +158,7 @@ export function GamePage() {
         />
       </main>
 
-      <Footer fpsStats={fpsStats} model={session.model} />
+      <Footer fpsStats={fpsStats} />
     </div>
   );
 }

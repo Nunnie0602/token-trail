@@ -1,5 +1,4 @@
 export type GameMode = "classic";
-export type ModelProfile = "qwen" | "gemini";
 export type GameStatus = "PLAYING" | "ENDED" | "COLLISION_FAILED";
 export type GameCompletionType = "eos" | "collision";
 
@@ -25,20 +24,9 @@ export type Corpus = {
   nodes: Record<string, CorpusNode>;
 };
 
-export type ModelProfileConfig = {
-  label: string;
-  engine_label: string;
-};
-
-export type ModelProfiles = {
-  profiles: Record<ModelProfile, ModelProfileConfig>;
-  text_overrides: Record<GameMode, Record<string, string>>;
-};
-
 export type GameSession = {
   sessionId: string;
   mode: GameMode;
-  model: ModelProfile;
   status: GameStatus;
   score: number;
   contextTokens: string[];
