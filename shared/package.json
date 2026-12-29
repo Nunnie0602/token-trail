@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "exports": {
+    "./nickname": "./src/nickname.ts",
+    "./replay": "./src/replay.ts",
     "./scoring": "./src/scoring.ts",
     "./story-graph": "./src/story-graph.ts",
     "./story-graph-schema": "./src/story-graph-schema.ts"
@@ -13,7 +15,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "zod": "^4.1.12"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^22.18.0",
