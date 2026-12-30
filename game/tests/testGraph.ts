@@ -9,8 +9,8 @@ export function straightGraph(length: number): StoryGraph {
       context: [],
       reviewed: true,
       choices: [
-        { kind: "word", text: `安全${index}`, prob: 0.9, next },
-        { kind: "word", text: `冒險${index}`, prob: 0.1, next },
+        { kind: "word", text: `安全${index}`, prob: 0.95, next },
+        { kind: "word", text: `冒險${index}`, prob: 0.05, next },
       ],
     };
   }

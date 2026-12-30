@@ -18,7 +18,7 @@ from grow import (
 )
 from story import is_usable
 
-SHAPE = Shape(layers=9, width=5, may_end=5, can_always_end=7)
+SHAPE = Shape(layers=9, width=7, may_end=5, can_always_end=7)
 CHARS = "山水火木金土日月星風雨雲花草鳥魚蟲石田禾竹米豆瓜果衣食住行走跑跳坐立看聽說讀寫唱"
 
 

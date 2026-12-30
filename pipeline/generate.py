@@ -12,7 +12,7 @@ import graph_file
 from grow import TEMPERATURE, Model, Shape, end_score, grow, odds, phrase_scores
 from story import OPENINGS
 
-REFILL_BELOW = 3
+REFILL_BELOW = 4
 
 
 def generate(model: Model, shape: Shape, source: str) -> dict:

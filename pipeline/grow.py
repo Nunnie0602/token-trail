@@ -13,10 +13,10 @@ from typing import Protocol
 
 from story import END, is_similar, is_usable, prompt
 
-MAX_CHOICES = 4  # The board has room for four cards.
+MAX_CHOICES = 5  # The board has room for five cards.
 # Whole phrases differ so much in probability that one of them would always take
 # 99%. A higher temperature keeps the model's order and brings the odds closer.
-TEMPERATURE = 3.0
+TEMPERATURE = 5.0
 # Below this a choice would be shown as 1% or less.
 MIN_PROB = 0.02
 # Two characters in a row may come back in this many phrases of one opening.
@@ -162,7 +162,7 @@ def grow(model: Model, name: str, opening: str, shape: Shape, log=print) -> list
         for column, word in enumerate(words):
             parent = max(range(len(layer)), key=lambda row: scores[row][column])
             next_layer.append(Node(f"{name}-{depth}-{column}", [*layer[parent].path, word]))
-        # An ending takes up one of the four cards.
+        # An ending takes up one of the five cards.
         limit = MAX_CHOICES - (depth >= shape.may_end)
         for row, columns in enumerate(link(scores, limit)):
             layer[row].choices = _choices(
