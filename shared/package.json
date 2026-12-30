@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "exports": {
+    "./footprint": "./src/footprint.ts",
     "./nickname": "./src/nickname.ts",
     "./replay": "./src/replay.ts",
     "./scoring": "./src/scoring.ts",

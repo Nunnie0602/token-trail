@@ -14,7 +14,7 @@
   ],
   "vars": {
     // The only site whose pages may call this API.
-    "ALLOWED_ORIGIN": "http://localhost:5173"
+    "ALLOWED_ORIGIN": "http://localhost:3000"
   }
   // Secrets, set with `wrangler secret put`: SOURCE_SALT, ADMIN_TOKEN
 }

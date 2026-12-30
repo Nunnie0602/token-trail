@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   test: {
+    env: { VITE_FOOTPRINTS_URL: "https://footprints.test" },
     environment: "jsdom",
     globals: true,
     setupFiles: "./tests/setup.ts",

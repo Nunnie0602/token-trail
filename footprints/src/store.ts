@@ -1,3 +1,4 @@
+import type { TopFootprint } from "@token-trail/shared/footprint";
 import { startOfMonth } from "./month.ts";
 
 const MINUTE_MS = 60_000;
@@ -6,19 +7,17 @@ const MAX_PER_MINUTE = 1;
 const MAX_PER_DAY = 10;
 const TOP_SIZE = 10;
 
-export type NewFootprint = {
+export type FootprintRow = {
   nickname: string;
   score: number;
   path: string;
   source: string;
 };
 
-export type TopFootprint = { id: number; nickname: string; score: number; createdAt: number };
-
 /** Saves a footprint and returns its id, or null when the sender has reached the rate limit. */
 export async function addFootprint(
   db: D1Database,
-  footprint: NewFootprint,
+  footprint: FootprintRow,
   now: number,
 ): Promise<number | null> {
   // Counting and saving in one statement leaves no gap for two requests at once.

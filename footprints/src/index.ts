@@ -1,6 +1,8 @@
+import type { FootprintError, LeftFootprint, NewFootprint } from "@token-trail/shared/footprint";
 import { isNickname } from "@token-trail/shared/nickname";
 import { MAX_PICKS, replayScore } from "@token-trail/shared/replay";
 import type { StoryGraph } from "@token-trail/shared/story-graph";
+import { MAX_CHOICES } from "@token-trail/shared/story-graph-schema";
 import { z } from "zod";
 import storyGraph from "../../content/story-graph.json";
 import { hashSource, isAdmin } from "./secrets.ts";
@@ -20,19 +22,12 @@ const MAX_BODY_BYTES = 4096;
 const footprintSchema = z.strictObject({
   nickname: z.string().refine(isNickname),
   openingId: z.string(),
-  picks: z.array(z.int().min(0).max(3)).min(1).max(MAX_PICKS),
+  picks: z.array(z.int().min(0).max(MAX_CHOICES - 1)).min(1).max(MAX_PICKS),
   /** What the player saw. It must match the score computed here. */
   score: z.int(),
-});
+}) satisfies z.ZodType<NewFootprint>;
 
-type ErrorCode =
-  | "not_found"
-  | "forbidden"
-  | "invalid_footprint"
-  | "score_mismatch"
-  | "too_many_footprints";
-
-function fail(status: number, error: ErrorCode): Response {
+function fail(status: number, error: FootprintError): Response {
   return Response.json({ error }, { status });
 }
 
@@ -74,7 +69,7 @@ async function leaveFootprint(request: Request, env: Env): Promise<Response> {
     rankOf(env.FOOTPRINTS, score, now),
     topFootprints(env.FOOTPRINTS, now),
   ]);
-  return Response.json({ id, rank, top }, { status: 201 });
+  return Response.json({ id, rank, top } satisfies LeftFootprint, { status: 201 });
 }
 
 async function takeDown(id: number, request: Request, env: Env): Promise<Response> {
