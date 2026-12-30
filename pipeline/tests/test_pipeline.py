@@ -6,6 +6,7 @@ import pytest
 import graph_file
 from generate import generate, refill
 from grow import (
+    EXTRA_OFFERS,
     MAX_CHOICES,
     MIN_PROB,
     Node,
@@ -84,6 +85,14 @@ def test_every_phrase_is_offered_somewhere():
     assert all(len(columns) == 3 for columns in links)
 
 
+def test_popular_phrases_are_shared_evenly():
+    # Every node likes the first phrases best.
+    links = link([[-column for column in range(12)] for _ in range(12)], 3)
+    offers = [sum(column in columns for columns in links) for column in range(12)]
+    assert max(offers) <= 3 + EXTRA_OFFERS
+    assert all(len(set(columns)) == 3 for columns in links)
+
+
 def test_similar_phrases_are_not_picked_together():
     assert pick_phrases(["牠打開了門", "牠打開門", "天亮了"], [[-9, -9, -1]], 2) == [0, 2]
 
@@ -100,7 +109,7 @@ def test_usable_phrase():
 
 
 def test_worn_out_phrases():
-    used = {"冰箱壞了", "空調壞了", "電話壞了"}
+    used = {f"{thing}壞了" for thing in ("冰箱", "空調", "電話", "電燈", "電視", "時鐘")}
     assert is_worn_out("馬桶壞了", used)
     assert not is_worn_out("馬桶在唱歌", used)
 

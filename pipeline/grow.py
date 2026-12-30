@@ -2,8 +2,8 @@
 
 Every node is one phrase. Its context is the most likely path that leads to it, and
 the model judges the next phrases after that path. All nodes of a layer share the
-same few next phrases, which is what lets a story of 20 to 33 phrases fit into a
-graph small enough for a person to review.
+same next phrases, which is what lets a story of 20 to 33 phrases fit into a graph
+small enough for a person to review.
 """
 
 import math
@@ -20,7 +20,10 @@ TEMPERATURE = 5.0
 # Below this a choice would be shown as 1% or less.
 MIN_PROB = 0.02
 # Two characters in a row may come back in this many phrases of one opening.
-MAX_REPEATS = 3
+MAX_REPEATS = 6
+# How many more nodes than an even share may offer the same phrase. Fewer means less
+# repetition for the player, but also more unlikely words that speed the snake up.
+EXTRA_OFFERS = 3
 
 # Attempts per node, and tokens per attempt: enough for eight characters and a comma.
 SAMPLES = 12
@@ -39,7 +42,9 @@ class Model(Protocol):
 @dataclass(frozen=True)
 class Shape:
     layers: int = 33
-    width: int = 8
+    # Twice as many phrases halve how often a player meets the same one again, and
+    # double the nodes to review.
+    width: int = 16
     """From this layer on the story may end where the model finds that likely."""
     may_end: int = 19
     """From this layer on it can always end."""
@@ -100,7 +105,7 @@ def collect_phrases(model: Model, layer: list[Node], used: set[str], width: int)
                 phrases.append(phrase)
         if len(phrases) >= width * 3:
             break
-    return phrases
+    return phrases[: width * 3]
 
 
 def pick_phrases(phrases: list[str], scores: list[list[float]], width: int) -> list[int]:
@@ -129,18 +134,35 @@ def pick_phrases(phrases: list[str], scores: list[list[float]], width: int) -> l
 
 
 def link(scores: list[list[float]], limit: int) -> list[list[int]]:
-    """Which phrases each node offers: every phrase at least once, then each node's best."""
-    rows, columns = len(scores), len(scores[0])
-    links: list[list[int]] = [[] for _ in range(rows)]
-    for column in range(columns):
-        for row in sorted(range(rows), key=lambda row: scores[row][column], reverse=True):
+    """Which phrases each node offers: every phrase at least once, then each node's best.
+
+    The nodes share the phrases fairly evenly. Left alone they would nearly all offer the same
+    few that read best, and a player would keep meeting those.
+    """
+    rows, columns = range(len(scores)), range(len(scores[0]))
+    links: list[list[int]] = [[] for _ in rows]
+    offers = [0] * len(columns)
+    share = math.ceil(min(limit, len(columns)) * len(rows) / len(columns))
+    enough = share + EXTRA_OFFERS
+
+    def offer(row: int, column: int) -> None:
+        links[row].append(column)
+        offers[column] += 1
+
+    for column in columns:
+        for row in sorted(rows, key=lambda row: scores[row][column], reverse=True):
             if len(links[row]) < limit:
-                links[row].append(column)
+                offer(row, column)
                 break
-    for row in range(rows):
-        for column in sorted(range(columns), key=lambda column: scores[row][column], reverse=True):
-            if len(links[row]) < limit and column not in links[row]:
-                links[row].append(column)
+    # In turns, so that no node is left with only what the others did not want.
+    for _ in range(limit):
+        for row in rows:
+            left = [column for column in columns if column not in links[row]]
+            if left and len(links[row]) < limit:
+                offer(
+                    row,
+                    max(left, key=lambda column: (offers[column] < enough, scores[row][column])),
+                )
     return links
 
 

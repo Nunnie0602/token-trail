@@ -4,9 +4,9 @@ from difflib import SequenceMatcher
 
 # The three openings on the home screen: id, text.
 OPENINGS = [
-    ("bus", "末班車過站不停"),
-    ("store", "便利商店停電了"),
-    ("lift", "我在電梯裡醒來"),
+    ("overtime", "加班回家途中"),
+    ("typhoon", "颱風假前一晚"),
+    ("weekend", "週末深夜"),
 ]
 
 END = "（完）"
