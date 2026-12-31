@@ -1,5 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { storyText, type Story } from "../engine/story";
+import { Leaderboard } from "../footprint/Leaderboard";
+import { FOOTPRINTS_URL } from "../footprint/leaveFootprint";
+import { NicknameCard, type SavedFootprint } from "../footprint/NicknameCard";
 
 type ResultScreenProps = {
   story: Story;
@@ -9,6 +12,8 @@ type ResultScreenProps = {
 
 export function ResultScreen({ story, onReplay, onHome }: ResultScreenProps) {
   const replayRef = useRef<HTMLButtonElement>(null);
+  const [isNaming, setIsNaming] = useState(false);
+  const [saved, setSaved] = useState<SavedFootprint | null>(null);
   const { forgotten, remembered } = storyText(story);
 
   useEffect(() => replayRef.current?.focus({ preventScroll: true }), []);
@@ -26,21 +31,28 @@ export function ResultScreen({ story, onReplay, onHome }: ResultScreenProps) {
       </p>
       <p className="note">
         {forgotten && "劃掉的灰字是模型已經忘掉的段落。"}
-        {!story.ended && "吃到結尾的詞才能留下足跡。"}
+        {!story.ended && FOOTPRINTS_URL && "吃到結尾的詞才能留下足跡。"}
       </p>
       <div className="actions">
-        <button type="button" className="primary" ref={replayRef} onClick={onReplay}>
+        <button
+          type="button"
+          className={isNaming && !saved ? undefined : "primary"}
+          ref={replayRef}
+          onClick={onReplay}
+        >
           再玩一局
         </button>
         <button type="button" onClick={onHome}>
           換個開頭
         </button>
-        {story.ended && (
-          <button type="button" disabled>
-            留下足跡（即將開放）
+        {story.ended && FOOTPRINTS_URL && !isNaming && (
+          <button type="button" onClick={() => setIsNaming(true)}>
+            留下足跡
           </button>
         )}
       </div>
+      {isNaming && !saved && <NicknameCard story={story} onSaved={setSaved} />}
+      {saved && <Leaderboard {...saved} />}
     </main>
   );
 }
