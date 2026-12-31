@@ -18,11 +18,11 @@ describe("wordPoints", () => {
 });
 
 describe("nextSpeedLevel", () => {
-  it("speeds up below 15% and calms down from 50%", () => {
-    expect(nextSpeedLevel(1, 0.14)).toBe(2);
-    expect(nextSpeedLevel(1, 0.15)).toBe(1);
-    expect(nextSpeedLevel(1, 0.49)).toBe(1);
-    expect(nextSpeedLevel(1, 0.5)).toBe(0);
+  it("speeds up below 10% and calms down from 20%", () => {
+    expect(nextSpeedLevel(1, 0.09)).toBe(2);
+    expect(nextSpeedLevel(1, 0.1)).toBe(1);
+    expect(nextSpeedLevel(1, 0.19)).toBe(1);
+    expect(nextSpeedLevel(1, 0.2)).toBe(0);
   });
 
   it("stays between the slowest and the fastest level", () => {

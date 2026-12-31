@@ -5,8 +5,8 @@ export const END_POINTS = 50;
 export const MAX_SPEED_LEVEL = 4;
 
 const BASE_POINTS = 10;
-const RISKY_BELOW = 0.15;
-const SAFE_FROM = 0.5;
+const RISKY_BELOW = 0.1;
+const SAFE_FROM = 0.2;
 
 /** The less likely the word, the more points: 78% is 14 points, 5% is 53. */
 export function wordPoints(prob: number): number {

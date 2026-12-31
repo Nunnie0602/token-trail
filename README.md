@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Nunnie0602/token-trail/actions/workflows/ci.yml/badge.svg)](https://github.com/Nunnie0602/token-trail/actions/workflows/ci.yml)
 
-用貪食蛇體驗語言模型怎麼寫故事。地圖上的每張字卡都是下一個可能的詞，旁邊是它的機率；蛇吃掉哪一張，故事就往哪裡走。
+用貪食蛇體驗語言模型怎麼寫故事。地圖上的每張字卡都是下一個可能的詞，旁邊是模型算出來的機率。蛇吃掉哪一張，故事就往哪裡走。
 
 ## 怎麼玩
 
@@ -38,6 +38,7 @@ npm run build
 | `game/` | 遊戲畫面與引擎（React、Canvas） |
 | `shared/` | 故事圖格式與計分 |
 | `content/` | 故事圖 `story-graph.json` |
+| `pipeline/` | 用 Breeze 2 產生故事圖，以及[審查故事圖](pipeline/README.md)的工具（Python） |
 
 `game/dist` 使用相對路徑，可以放在網站的任何資料夾下，例如 `/game/`。
 
