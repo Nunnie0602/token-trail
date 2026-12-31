@@ -20,6 +20,8 @@ npm install
 npm run dev
 ```
 
+打開 http://localhost:3000 。這個網址只有自己的電腦打得開，要用手機試玩時，改跑 `npm run dev -w game -- --host`，試完就關掉。
+
 送出前跑一次 CI 會做的檢查：
 
 ```bash
