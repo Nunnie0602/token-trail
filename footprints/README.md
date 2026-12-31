@@ -30,3 +30,18 @@ npm run dev
 ```bash
 npm test
 ```
+
+## 部署
+
+第一次部署，在 `footprints/` 執行：
+
+1. `npx wrangler login`，在瀏覽器登入 Cloudflare。
+2. `npx wrangler d1 create token-trail-footprints`，把印出來的 `database_id` 填進 `wrangler.jsonc`。這個編號不是密碼，可以提交。
+3. 把 `wrangler.jsonc` 的 `ALLOWED_ORIGIN` 改成遊戲的網址，結尾不加斜線。
+4. `npx wrangler d1 migrations apply FOOTPRINTS --remote`，建立資料表。
+5. `npx wrangler deploy`，記下印出來的 API 網址。
+6. `npx wrangler secret put SOURCE_SALT` 和 `npx wrangler secret put ADMIN_TOKEN`，各貼上一串隨機字，不要寫進任何檔案。`ADMIN_TOKEN` 要另外記在密碼管理工具，下架足跡時會用到。
+
+兩個密鑰都設好之前，先不要把 API 網址設給遊戲。
+
+故事圖、計分或暱稱改過之後，要再跑一次 `npx wrangler deploy`。API 用自己打包的故事圖重算分數，沒有跟著更新的話，新故事的分數會對不上，玩家就留不了足跡。

@@ -41,7 +41,23 @@ npm run build
 | `pipeline/` | 用 Breeze 2 產生故事圖，以及[審查故事圖](pipeline/README.md)的工具（Python） |
 | `footprints/` | 排行榜的 [API](footprints/README.md)（Cloudflare Worker、D1） |
 
-`game/dist` 使用相對路徑，可以放在網站的任何資料夾下，例如 `/game/`。
+## 部署
+
+遊戲是靜態網站，放在 Cloudflare Pages。排行榜是 Worker 加 D1，照 [footprints/README.md](footprints/README.md#部署) 部署。兩者都用免費方案。
+
+在 Cloudflare 建立 Pages 專案，連到這個 repo：
+
+| 設定 | 值 |
+|---|---|
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output directory | `game/dist` |
+| Root directory | 留空 |
+| 環境變數 `VITE_FOOTPRINTS_URL` | 排行榜 API 的網址，結尾不加斜線 |
+
+`VITE_FOOTPRINTS_URL` 沒有設定時，遊戲可以照常玩，只是不會出現「留下足跡」，所以可以先上線遊戲，之後再加排行榜。改了環境變數要重新建置才會生效。
+
+`game/dist` 使用相對路徑，也可以放在別的網站的任何資料夾下，例如 `/game/`。
 
 舊版（FastAPI、Redis、Ollama）保留在 [`v0-portfolio`](https://github.com/Nunnie0602/token-trail/tree/v0-portfolio)。
 

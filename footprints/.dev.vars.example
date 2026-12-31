@@ -1,3 +1,4 @@
 # Local values only. The deployed worker gets its own through `wrangler secret put`.
 SOURCE_SALT=local-salt
 ADMIN_TOKEN=local-token
+ALLOWED_ORIGIN=http://localhost:3000

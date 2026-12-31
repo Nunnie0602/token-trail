@@ -13,8 +13,9 @@
     }
   ],
   "vars": {
-    // The only site whose pages may call this API.
-    "ALLOWED_ORIGIN": "http://localhost:3000"
+    // The only site whose pages may call this API, without a slash at the end.
+    // Locally .dev.vars replaces it.
+    "ALLOWED_ORIGIN": "https://token-trail.pages.dev"
   }
   // Secrets, set with `wrangler secret put`: SOURCE_SALT, ADMIN_TOKEN
 }
