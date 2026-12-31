@@ -12,7 +12,7 @@ uv run hf download MediaTek-Research/Llama-Breeze2-3B-Instruct --revision 467693
 uv run python generate.py
 ```
 
-在 GTX 1070 Ti 上約半小時。開頭、範例文、記憶長度和禁用詞在 `story.py`，圖的大小和機率溫度在 `grow.py`。已經審過的圖不會被蓋掉，除非加上 `--discard-review`。
+在 GTX 1070 Ti 上約一小時。開頭、範例文、記憶長度和禁用詞在 `story.py`，圖的大小和機率溫度在 `grow.py`。已經審過的圖不會被蓋掉，除非加上 `--discard-review`。
 
 ## 審查
 
@@ -20,13 +20,15 @@ uv run python generate.py
 uv run python review.py
 ```
 
-打開 http://127.0.0.1:8765 ，逐一決定每個候選要保留還是刪除。每按一次「通過」就會存檔，可以隨時停下來。
+打開 http://127.0.0.1:8765 ，每個短句只會出現一次。點一下不合適的短句就會刪除，再點一下恢復。整頁看完按「下一頁」。每個決定都會存在 `phrase-review.json`，可以隨時停下來，看完之後也能再改。
 
-刪掉候選之後，補上新的選項再審一次：
+審查只看短句本身合不合適，不看前後怎麼接。全部看完後套用到故事圖：
 
 ```bash
-uv run python generate.py --refill
+uv run python generate.py --apply-review
 ```
+
+刪掉的短句會從整張圖消失，少了選項的節點改接同一層其他看過的短句，機率重新計算。所有短句都看過，故事圖才能合併。
 
 ## 怎麼產生的
 

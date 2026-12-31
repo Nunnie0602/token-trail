@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短句審查</title>
+<style>
+:root { color-scheme: light; --ink: #1a1a1a; --mute: #5f5f5b; --line: #d4d4d0; --accent: #c2255c;
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background: #f7f7f5; color: var(--ink); line-height: 1.6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 20px;
+  background: #fff; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+header progress { flex: 1 1 120px; height: 10px; accent-color: var(--ink); }
+main { max-width: 1000px; margin: 0 auto; padding: 28px 20px; }
+button, select { font: inherit; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink);
+  border-radius: 0; background: #fff; color: var(--ink); cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.primary { background: var(--ink); color: #fff; }
+.phrases { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px;
+  margin: 0; padding: 0; list-style: none; }
+.phrases button { width: 100%; min-height: 52px; font-size: 18px; text-align: left; border-color: #b4b4ae; }
+.phrases [aria-pressed="true"] { background: #e3e3dc; color: var(--mute); text-decoration: line-through; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.note { color: var(--mute); font-size: 14px; }
+.error { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <span id="count">載入中</span>
+  <progress id="progress" max="1" value="0" aria-label="審查進度"></progress>
+  <label>顯示 <select id="filter">
+    <option value="unread">還沒看的</option>
+    <option value="removed">已刪除的</option>
+    <option value="all">全部</option>
+  </select></label>
+</header>
+<main>
+  <p id="note">點一下不合適的短句就會刪除，整個遊戲都不會再出現。再點一下恢復。</p>
+  <ul class="phrases" id="phrases"></ul>
+  <div class="actions">
+    <button type="button" class="primary" id="next"></button>
+    <button type="button" id="back">上一頁</button>
+  </div>
+  <p class="note" id="status" role="status"></p>
+</main>
+<script>
+const PAGE_SIZE = 40;
+const $ = (id) => document.getElementById(id);
+let phrases = [];
+// The phrases to page through stay the same until the filter changes, so nothing jumps
+// away on a click and 上一頁 shows what was just decided.
+let list = [];
+let start = 0;
+
+const page = () => list.slice(start, start + PAGE_SIZE);
+
+function applyFilter() {
+  const wanted = $("filter").value;
+  list = phrases.filter((phrase) => wanted === "all" || phrase.status === wanted);
+  start = 0;
+  render();
+}
+
+function updateCount() {
+  const read = phrases.filter((phrase) => phrase.status !== "unread").length;
+  const removed = phrases.filter((phrase) => phrase.status === "removed").length;
+  $("count").textContent = `已看 ${read} / ${phrases.length} 句，刪除 ${removed} 句`;
+  $("progress").max = phrases.length || 1;
+  $("progress").value = read;
+}
+
+function render() {
+  updateCount();
+  $("phrases").replaceChildren(...page().map((phrase) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = phrase.text;
+    button.setAttribute("aria-pressed", phrase.status === "removed");
+    button.addEventListener("click", async () => {
+      const keep = phrase.status === "removed";
+      if (await save([phrase], keep)) {
+        button.setAttribute("aria-pressed", !keep);
+      }
+    });
+    const item = document.createElement("li");
+    item.append(button);
+    return item;
+  }));
+  const isLast = start + PAGE_SIZE >= list.length;
+  $("next").textContent = isLast ? "這頁看完了" : "這頁看完，下一頁";
+  $("next").hidden = !page().length;
+  $("back").disabled = start === 0;
+  $("status").textContent = page().length
+    ? `第 ${start / PAGE_SIZE + 1} / ${Math.ceil(list.length / PAGE_SIZE)} 頁`
+    : { unread: "全部看完了。", removed: "沒有刪除任何短句。", all: "" }[$("filter").value];
+}
+
+async function save(changed, keep) {
+  try {
+    const response = await fetch("/review", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phrases: changed.map((phrase) => phrase.text), keep }),
+    });
+    if (!response.ok) throw new Error(response.status);
+  } catch {
+    $("status").textContent = "沒有存成功，請確認 review.py 還在執行。";
+    return false;
+  }
+  for (const phrase of changed) phrase.status = keep ? "kept" : "removed";
+  updateCount();
+  return true;
+}
+
+$("next").addEventListener("click", async () => {
+  const unread = page().filter((phrase) => phrase.status === "unread");
+  if (unread.length && !(await save(unread, true))) return;
+  if (start + PAGE_SIZE < list.length) {
+    start += PAGE_SIZE;
+    render();
+    scrollTo(0, 0);
+  } else {
+    applyFilter();
+  }
+});
+$("back").addEventListener("click", () => { start -= PAGE_SIZE; render(); });
+$("filter").addEventListener("change", applyFilter);
+
+fetch("/phrases")
+  .then((response) => response.json())
+  .then((data) => { phrases = data; applyFilter(); })
+  .catch(() => { $("count").textContent = "讀不到短句，請確認 review.py 還在執行。"; });
+</script>
+</body>
+</html>

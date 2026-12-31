@@ -4,7 +4,7 @@ import itertools
 import pytest
 
 import graph_file
-from generate import generate, refill
+from generate import apply_review, generate
 from grow import (
     EXTRA_OFFERS,
     MAX_CHOICES,
@@ -122,33 +122,50 @@ def test_phrases_already_told_are_not_collected():
     assert collect_phrases(Repeating(), [Node("a", ["開頭"])], {"天亮了"}, 5) == ["雨停了"]
 
 
-def test_review_removes_choices_and_what_only_they_lead_to(graph):
-    start = graph["openings"][0]["node"]
-    texts = [choice["text"] for choice in graph["nodes"][start]["choices"]]
-    assert graph_file.apply_review(graph, start, texts[:1]) == texts[1:]
-    assert graph["nodes"][start]["reviewed"]
-    assert graph["nodes"][start]["choices"][0]["prob"] == 1
+def test_phrases_are_listed_once_without_openings_and_endings(graph):
+    phrases = graph_file.phrases(graph)
+    offered = {
+        choice["text"]
+        for node in graph["nodes"].values()
+        for choice in graph_file.word_choices(node)
+    }
+    assert len(phrases) == len(set(phrases))
+    assert set(phrases) == offered
+
+
+def test_a_new_decision_replaces_the_old_one(tmp_path):
+    file = tmp_path / "phrase-review.json"
+    review = graph_file.decide(graph_file.load_review(file), ["一", "二"], keep=True)
+    review = graph_file.decide(review, ["二"], keep=False)
+    graph_file.save(review, file)
+    assert graph_file.load_review(file) == {"kept": ["一"], "removed": ["二"]}
+
+
+def test_removed_phrases_are_gone_and_replaced(graph):
+    phrases = graph_file.phrases(graph)
+    removed, kept = phrases[::6], [phrase for phrase in phrases if phrase not in phrases[::6]]
+    sizes = {node_id: len(node["choices"]) for node_id, node in graph["nodes"].items()}
+    assert apply_review(FakeModel(), graph, {"kept": kept, "removed": removed}) > 0
     check_playable(graph)
+    assert set(graph_file.phrases(graph)) == set(kept), "no other phrase is lost"
+    for node_id, node in graph["nodes"].items():
+        # Nodes that are not in `sizes` were added to fill up the choices after an opening.
+        assert len(node["choices"]) == sizes.get(node_id, MAX_CHOICES)
+        assert not set(node["context"]) & set(removed)
+        assert node["reviewed"]
 
 
-def test_review_cannot_remove_every_choice(graph):
+def test_nodes_with_unread_phrases_are_not_reviewed(graph):
+    before = copy.deepcopy(graph["nodes"])
+    first, *others = graph_file.phrases(graph)
+    assert apply_review(FakeModel(), graph, {"kept": others, "removed": []}) == 0
+    for node_id, node in graph["nodes"].items():
+        assert node["choices"] == before[node_id]["choices"]
+        assert node["reviewed"] == all(choice["text"] != first for choice in node["choices"])
+
+
+def test_a_whole_layer_cannot_be_removed(graph):
+    start = graph["nodes"][graph["openings"][0]["node"]]
+    removed = [choice["text"] for choice in start["choices"]]
     with pytest.raises(ValueError):
-        graph_file.apply_review(graph, graph["openings"][0]["node"], [])
-
-
-def test_refill_brings_other_phrases_and_asks_for_a_new_review(graph):
-    node_id = next(key for key in graph["nodes"] if key.split("-")[1] == "3")
-    before = [choice["text"] for choice in graph["nodes"][node_id]["choices"]]
-    rejected = graph_file.apply_review(graph, node_id, before[:2])
-    assert refill(FakeModel(), graph, {node_id: rejected}) >= 1
-    node = graph["nodes"][node_id]
-    assert not node["reviewed"]
-    assert not {choice["text"] for choice in node["choices"]} & set(rejected)
-    check_playable(graph)
-
-
-def test_rejected_phrases_add_up(tmp_path):
-    file = tmp_path / "rejected.json"
-    graph_file.add_rejected("a", ["一"], file)
-    graph_file.add_rejected("a", ["二"], file)
-    assert set(graph_file.load_rejected(file)["a"]) == {"一", "二"}
+        apply_review(FakeModel(), graph, {"kept": [], "removed": removed})
