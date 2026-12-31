@@ -21,6 +21,11 @@ export type BoardView = {
   crashed: boolean;
 };
 
+/** The older the word, the paler its segment, until it is forgotten. The newest has age 0. */
+export function segmentColor(age: number, memoryLimit: number): string {
+  return `hsl(60 4% ${28 + (age / Math.max(1, memoryLimit - 1)) * 48}%)`;
+}
+
 function setFont(ctx: CanvasRenderingContext2D, size: number, bold = false): void {
   ctx.font = `${bold ? "600 " : ""}${size}px ${FONT}`;
 }
@@ -89,9 +94,7 @@ function drawSnake(ctx: CanvasRenderingContext2D, view: BoardView, cell: number)
   const { snake, direction } = view.board;
   snake.forEach((segment, index) => {
     const isHead = index === snake.length - 1;
-    // The older the word, the paler its segment, until it is forgotten.
-    const age = (snake.length - 1 - index) / Math.max(1, view.memoryLimit - 1);
-    ctx.fillStyle = `hsl(60 4% ${28 + age * 48}%)`;
+    ctx.fillStyle = segmentColor(snake.length - 1 - index, view.memoryLimit);
     if (isHead) {
       ctx.fillStyle = view.crashed ? CRASHED : INK;
     }
