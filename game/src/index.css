@@ -1,0 +1,424 @@
+:root {
+  color-scheme: light;
+  --ink: #1a1a1a;
+  --mute: #5f5f5b;
+  --faded: #77776f;
+  --line: #d4d4d0;
+  --ground: #f7f7f5;
+  --accent: #c2255c;
+  font-family: "Segoe UI", "Hiragino Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+    system-ui, sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100dvh;
+  display: grid;
+}
+
+button {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:focus-visible,
+.story:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.message {
+  place-self: center;
+  color: var(--mute);
+}
+
+/* Home */
+
+.home {
+  place-self: center;
+  width: 100%;
+  max-width: 880px;
+  padding: 32px 24px;
+}
+
+.snake-title {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+}
+
+.snake-title span {
+  flex: 0 1 58px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #55554f;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.snake-title .gap {
+  flex-basis: 18px;
+  aspect-ratio: auto;
+  background: none;
+}
+
+.snake-title .head {
+  background:
+    radial-gradient(circle at 70% 32%, #ffffff 0 9%, transparent 10%),
+    radial-gradient(circle at 70% 68%, #ffffff 0 9%, transparent 10%),
+    var(--ink);
+}
+
+.tagline {
+  margin: 18px 0 26px;
+  font-size: 20px;
+}
+
+.home h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.openings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.openings button {
+  min-height: 104px;
+  padding: 16px;
+  font-size: 20px;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .openings button:hover {
+    background: var(--ink);
+    color: #ffffff;
+  }
+}
+
+.rules {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mute);
+}
+
+/* Game */
+
+.game {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-head {
+  display: flex;
+  align-items: center;
+  gap: 4px 20px;
+  min-height: 61px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+.speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.speed i {
+  width: 7px;
+  height: 14px;
+  background: #d8d8d2;
+}
+
+.speed i:first-of-type {
+  margin-left: 4px;
+}
+
+.speed .on {
+  background: var(--ink);
+}
+
+.gain {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #ecece7;
+  touch-action: none;
+}
+
+.stage:focus {
+  outline: none;
+}
+
+.board {
+  position: relative;
+  outline: 1px solid var(--line);
+}
+
+.board canvas {
+  display: block;
+}
+
+.forgotten-word {
+  position: absolute;
+  /* No background, so the snake and the cards stay visible underneath. */
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 0 3px var(--ground), 0 0 3px var(--ground);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: drift-away 1.6s ease-in forwards;
+}
+
+@keyframes drift-away {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forgotten-word {
+    animation: vanish 1.6s step-end forwards;
+  }
+
+  @keyframes vanish {
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+.memory {
+  height: 88px;
+  display: grid;
+  grid-template-rows: 32px minmax(0, 1fr);
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  line-height: 24px;
+}
+
+.memory p {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.memory b {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.forgot {
+  background: #e3e3dc;
+  color: #6b6b64;
+}
+
+/* Right to left, so a long line is cut at its old end and the newest word stays visible. */
+.forgot span {
+  overflow: hidden;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+}
+
+.forgot bdi {
+  direction: ltr;
+  text-decoration: line-through;
+}
+
+.remembers {
+  font-weight: 600;
+}
+
+.remembers span {
+  max-height: 48px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.start-hint {
+  grid-template-rows: none;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 17px;
+}
+
+/* Result */
+
+.result {
+  place-self: center;
+  width: 100%;
+  max-width: 760px;
+  padding: 32px 24px;
+}
+
+.result h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.score {
+  margin: 10px 0 14px;
+  font-size: 64px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.score small {
+  margin-left: 6px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.story {
+  max-height: 46dvh;
+  margin: 0;
+  padding: 18px 20px;
+  overflow: auto;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.85;
+}
+
+.story s {
+  color: var(--faded);
+  font-weight: 400;
+}
+
+.note {
+  margin: 8px 0 18px;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .snake-title {
+    gap: 2px;
+  }
+
+  .snake-title span {
+    font-size: 16px;
+  }
+
+  .openings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .openings button {
+    min-height: 64px;
+    font-size: 18px;
+  }
+
+  .game-head {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    min-height: 91px;
+  }
+
+  .tools button:first-child {
+    margin-right: auto;
+  }
+
+  .stats {
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .memory {
+    font-size: 14px;
+  }
+
+  .memory p {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .result {
+    padding: 20px 16px;
+  }
+
+  .story {
+    padding: 14px;
+    font-size: 16px;
+  }
+}
