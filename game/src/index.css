@@ -39,6 +39,8 @@ button {
 }
 
 button:focus-visible,
+a:focus-visible,
+input:focus-visible,
 .story:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
@@ -92,7 +94,8 @@ button.primary {
   background: none;
 }
 
-.snake-title .head {
+.snake-title .head,
+.memory-snake .head {
   background:
     radial-gradient(circle at 70% 32%, #ffffff 0 9%, transparent 10%),
     radial-gradient(circle at 70% 68%, #ffffff 0 9%, transparent 10%),
@@ -371,6 +374,205 @@ button.primary {
   gap: 10px;
 }
 
+.about-link {
+  margin: 0 0 18px;
+}
+
+.about-link button {
+  /* Reads as a link in the sentence, with the padding as a larger target for fingers. */
+  min-height: 0;
+  margin: -10px -8px;
+  padding: 10px 8px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* About */
+
+.about {
+  place-self: start center;
+  width: 100%;
+  max-width: 760px;
+  padding: 40px 24px 56px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.about h1 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.2;
+}
+
+.about h1:focus {
+  outline: none;
+}
+
+.about h2 {
+  margin: 48px 0 8px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.about p {
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+.about a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.about button {
+  font-size: 16px;
+}
+
+.demo {
+  margin: 18px 0;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+}
+
+.so-far {
+  font-weight: 600;
+}
+
+.so-far span {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.odds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.odds li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.odds i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #dcdcd4;
+  transition: width 0.15s;
+}
+
+.odds span,
+.odds b {
+  position: relative;
+}
+
+.temperature {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 16px;
+}
+
+.temperature input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.temperature output {
+  min-width: 3ch;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.temperature p {
+  grid-column: 1 / -1;
+  min-height: 1.7em;
+  margin: 0;
+}
+
+.temperature p,
+.license {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.memory-snake {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 14px;
+}
+
+.memory-snake i {
+  aspect-ratio: 1;
+}
+
+.memory-snake .free {
+  border: 1px dashed var(--line);
+}
+
+/* Fixed heights, so the buttons below stay in place while the text grows. */
+.memory-text {
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+}
+
+.memory-text p {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  min-height: 7.4em;
+  margin: 0;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+.memory-text p:first-child {
+  min-height: 4.5em;
+  background: #e3e3dc;
+  color: #6b6b64;
+  font-weight: 400;
+}
+
+.differences {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.differences li {
+  margin-bottom: 10px;
+}
+
+.about .built-with {
+  margin: 18px 0;
+  padding: 14px 20px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odds i {
+    transition: none;
+  }
+}
+
 /* Footprint */
 
 .nickname-card {
@@ -506,6 +708,24 @@ button.primary {
   .story {
     padding: 14px;
     font-size: 16px;
+  }
+
+  .about {
+    padding: 28px 16px 48px;
+  }
+
+  .demo {
+    padding: 14px;
+  }
+
+  .memory-snake {
+    gap: 2px;
+  }
+
+  .memory-text p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 9em;
   }
 
   .nickname-card {
